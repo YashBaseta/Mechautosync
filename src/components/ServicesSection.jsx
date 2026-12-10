@@ -25,14 +25,14 @@ export default function ServicesSection({ onSelectService }) {
           <div>
             <div className="eyebrow mono">02 / What we do</div>
             <h2>
-              Three capabilities.
+              Four core services.
               <br />
-              One practical purpose.
+              Built for real engineering teams.
             </h2>
           </div>
           <p>
-            Focused support for manufacturers, machine builders and maintenance teams—based
-            on the information, equipment and requirements available for each project.
+            Clear, practical automation and engineering solutions—designed so every
+            manufacturer and design engineer immediately sees how we save time.
           </p>
         </motion.div>
 

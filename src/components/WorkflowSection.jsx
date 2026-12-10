@@ -1,6 +1,6 @@
 import { useRef } from 'react';
 import { motion, useScroll, useSpring } from 'framer-motion';
-import { APPROACH_STEPS } from '../data/mechvantaData';
+import { APPROACH_STEPS, ENGAGEMENT_MODELS } from '../data/mechvantaData';
 import { usePrefersReducedMotion } from '../hooks/usePrefersReducedMotion';
 
 export default function WorkflowSection() {
@@ -29,7 +29,7 @@ export default function WorkflowSection() {
           transition={{ duration: reducedMotion ? 0 : 0.55 }}
         >
           <div>
-            <div className="eyebrow mono">06 / How we work</div>
+            <div className="eyebrow mono">07 / How we work</div>
             <h2>Clear steps. No guesswork.</h2>
           </div>
           <p>
@@ -64,6 +64,22 @@ export default function WorkflowSection() {
               <p>{item.description}</p>
             </motion.div>
           ))}
+        </div>
+
+        <div className="engagement-wrap">
+          <div className="engagement-head mono">
+            <span>ENGAGEMENT MODELS</span>
+            <span>FLEXIBLE WAYS TO START</span>
+          </div>
+          <div className="engagement-grid">
+            {ENGAGEMENT_MODELS.map((model) => (
+              <div key={model.code} className="engagement-card">
+                <b className="mono">{model.code}</b>
+                <h4>{model.title}</h4>
+                <p>{model.description}</p>
+              </div>
+            ))}
+          </div>
         </div>
       </div>
     </section>

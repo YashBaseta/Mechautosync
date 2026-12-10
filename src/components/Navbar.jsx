@@ -10,11 +10,11 @@ export function BrandLogo({ light = false }) {
       className="brand"
       href="#home"
       style={light ? { color: '#f5f4eb' } : undefined}
-      aria-label="MECHVANTA home"
+      aria-label="MECHAUTOSYNC home"
     >
-      MECHVANTA<span>®</span>
+      MECHAUTOSYNC<span>®</span>
       <small style={light ? { color: '#aeb4a3' } : undefined}>
-        ENGINEERING BEYOND OEM
+        CAD AUTOMATION &amp; ERP SOLUTIONS
       </small>
     </a>
   );
@@ -68,8 +68,8 @@ export default function Navbar() {
     <>
       <div className="topbar">
         <div className="wrap">
-          <span>Independent engineering support · Ahmedabad, India</span>
-          <span>Built around your production reality</span>
+          <span>CAD automation, ERP &amp; custom web apps · Ahmedabad &amp; Remote Worldwide</span>
+          <span>NDA-protected engineering &amp; automation support</span>
         </div>
       </div>
 

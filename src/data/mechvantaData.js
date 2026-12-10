@@ -1,41 +1,50 @@
 export const NAV_LINKS = [
-  { id: 'services', label: 'CAPABILITIES' },
-  { id: 'digital', label: 'ERP & DATA' },
-  { id: 'method', label: 'HOW WE WORK' },
-  { id: 'industries', label: 'INDUSTRIES' },
   { id: 'about', label: 'ABOUT' },
+  { id: 'services', label: 'SERVICES' },
+  { id: 'cad', label: 'CAD AUTOMATION' },
+  { id: 'digital', label: 'ERP & WEB APPS' },
+  { id: 'samples', label: 'DEMO OUTPUTS' },
+  { id: 'reverse', label: 'DRAWING & 3D' },
   { id: 'faq', label: 'FAQ' },
 ];
 
 export const TICKER_ITEMS = [
-  'OEM-INDEPENDENT SUPPORT',
-  'CAD SOFTWARE AUTOMATION',
-  'REVERSE ENGINEERING',
-  'ENGINEERING DRAWINGS',
-  'ERP DATA & PYTHON AUTOMATION',
+  'SOLIDWORKS & SOLID EDGE AUTOMATION',
+  'AUTO PDF / STEP / DXF FILE EXPORT',
+  'AUTO BOM GENERATION & COMPARISON',
+  'ERP BOM VS 3D CAD PART CODE CHECK',
+  'CUSTOM WEB & ENTERPRISE APPLICATIONS',
+  'NDA-PROTECTED REMOTE & ON-SITE SUPPORT',
 ];
 
 export const CAPABILITIES = [
   {
     no: '01 /',
-    title: 'OEM-independent engineering support',
-    serviceValue: 'OEM-independent engineering support',
+    title: 'Auto PDF, STEP & DXF Batch Exports',
+    serviceValue: 'CAD automation (PDF / STEP / DXF / BOM)',
     description:
-      'When an OEM is unavailable, a component is discontinued or a machine needs engineering attention, we help assess the issue and define a practical next step. Scope depends on machine condition, available references and technical feasibility.',
+      'Stop opening drawings and 3D models one by one. Automatically export PDF drawings, STEP 3D files, and laser-ready DXF/DWG flat patterns across complete assemblies with standardized file names, revisions, and release packages.',
   },
   {
     no: '02 /',
-    title: 'CAD software automation',
-    serviceValue: 'CAD software automation',
+    title: 'Auto BOM Generation & BOM Comparison',
+    serviceValue: 'BOM generation & BOM comparison',
     description:
-      'Custom tools and workflow automation for SolidWorks, Solid Edge and AutoCAD—designed around repetitive engineering tasks, company-specific rules and the way your team works.',
+      'Generate structured single-level or multi-level BOMs directly from Solid Edge, SOLIDWORKS, or AutoCAD into Excel (with weight, material, and cut size). Instantly compare revisions, drawing vs. 3D BOMs, or customer BOMs to spot every change.',
   },
   {
     no: '03 /',
-    title: 'Measurement-based reverse engineering',
-    serviceValue: 'Measurement-based reverse engineering',
+    title: 'ERP BOM vs. 3D CAD Part Code Comparison',
+    serviceValue: 'ERP BOM vs 3D CAD code comparison',
     description:
-      'We inspect and measure physical components, recreate their geometry in 3D CAD and prepare 2D engineering drawings. Existing drawings, samples, photographs and customer-provided scan data can support the process.',
+      'Automatically compare all ERP BOM part codes, item descriptions, units, and quantities with your 3D CAD assembly within minimum time—catching missing ERP codes, wrong quantities, and revision mismatches before manufacturing.',
+  },
+  {
+    no: '04 /',
+    title: 'Custom Web Apps, ERP MIS & Mechanical Design',
+    serviceValue: 'Custom web & enterprise application',
+    description:
+      'Customized browser-based enterprise web applications built to your workflow (order tracking, inventory/BOM portals, approval & MIS dashboards), read-only ERP SQL/API reporting, plus custom CAD tools and 2D/3D mechanical design.',
   },
 ];
 
@@ -58,179 +67,353 @@ export const REVERSE_STEPS = [
   {
     step: '04',
     title: 'Prepare 2D drawings',
-    description: 'Create agreed manufacturing drawings and deliverables.',
+    description: 'Create agreed manufacturing drawings, STEP/DXF deliverables and BOMs.',
   },
 ];
 
-export const CAD_PLATFORMS = ['SolidWorks', 'Solid Edge', 'AutoCAD', 'Custom workflows'];
+export const CAD_PLATFORMS = [
+  'SOLIDWORKS',
+  'Siemens Solid Edge',
+  'AutoCAD',
+  'Sheet Metal & Assemblies',
+  'Custom Customer Workflows',
+];
+
+export const SUPPORTED_FORMATS_MATRIX = [
+  {
+    category: 'CAD INPUT FORMATS',
+    items: [
+      'SOLIDWORKS (.SLDPRT / .SLDASM / .SLDDRW)',
+      'Siemens Solid Edge (.PAR / .PSM / .ASM / .DFT)',
+      'AutoCAD (.DWG / .DXF)',
+      'Neutral 3D (.STEP / .IGES / .X_T)',
+    ],
+  },
+  {
+    category: 'AUTOMATED OUTPUTS',
+    items: [
+      'PDF Drawing Packages & Merged PDFs',
+      'STEP / IGES / Parasolid 3D Releases',
+      'Clean Laser-Cut DXF Flat Patterns',
+      'Formatted Excel / CSV BOMs & Diff Reports',
+    ],
+  },
+  {
+    category: 'ERP & WEB INTEGRATIONS',
+    items: [
+      'Read-Only SQL Views & Stored Queries',
+      'ODBC & Approved REST APIs',
+      'Excel / CSV ERP Master Imports',
+      'Browser-Based Web Portals & Dashboards',
+    ],
+  },
+];
 
 export const CAD_AUTOMATION_AREAS = [
   {
-    label: 'Part data extraction',
+    label: 'Auto PDF / STEP / DXF',
     detail:
-      'Extract part metadata, bounding envelopes, material specs, and structural properties directly into review tables or ERP-ready sheets.',
+      'Select an assembly or folder and automatically save 2D drawings as PDF/DWG, 3D parts and sub-assemblies as STEP/IGES, and sheet-metal flat patterns as clean laser-ready DXF—with automatic PartNumber_Rev naming and organized release folders.',
   },
   {
-    label: 'Similar-part search',
+    label: 'Auto BOM generation',
     detail:
-      'Identify geometric overlap and near-identical existing components across folders or assemblies before creating duplicate part numbers.',
+      'Automatically extract complete assembly BOMs from SOLIDWORKS or Solid Edge into your company Excel format—including Part Number, Description, Material, Finish, Weight, Sheet-Metal Cut Size, Qty, and Make/Buy category.',
   },
   {
-    label: 'Engineering rule checks',
+    label: 'BOM comparison',
     detail:
-      'Verify naming conventions, drawing title blocks, property completeness, and company-defined CAD standards prior to release.',
+      'Compare Revision A vs. Revision B, 3D Assembly BOM vs. Drawing Table, or Vendor BOM vs. Design BOM side-by-side—highlighting Added, Deleted, Quantity Changed, and Modified items automatically.',
   },
   {
-    label: 'Change impact support',
+    label: 'Title block & properties',
     detail:
-      'Trace parent-child assembly and drawing references so engineers understand downstream impact before revising a component.',
+      'Batch update drawing title blocks, revision tables, drawn/approved names, project codes, and custom properties across hundreds of CAD files in minutes without manually opening each sheet.',
   },
   {
-    label: 'Batch workflows',
+    label: 'Release & rule checks',
     detail:
-      'Automate repetitive multi-file exports (STEP, PDF, DXF), template updates, and property synchronization across assemblies.',
+      'Run automated pre-release checks for missing material assignments, blank custom properties, duplicate or similar part geometry, broken drawing links, and company file-naming standards—plus one-click drawing release bundling.',
   },
   {
-    label: 'Custom reports',
+    label: 'Custom client tools',
     detail:
-      'Generate structured engineering BOMs, feature summaries, and preliminary workflow reports tailored to your internal process.',
+      'Have a repetitive CAD task unique to your company? Share your manual steps—such as spreadsheet-driven model updates, standard hardware utilities, or batch PDF merging—and we build a customized one-click tool tailored to your CAD setup.',
   },
 ];
 
-export const ERP_STACK_TAGS = ['SQL integration', 'Python', 'Excel / CSV', 'Power BI', 'MIS reporting'];
+export const CAD_DETAILED_MODULES = [
+  {
+    code: 'MODULE 01',
+    title: 'Automatic PDF, STEP & DXF Export',
+    summary:
+      'Batch convert entire machine assemblies, sheet-metal flat patterns, and drawing sets into production-ready files without manual "Save As".',
+    inputs: '3D Assembly / Drawing folder (.SLDASM, .SLDDRW, .ASM, .DFT, .DWG)',
+    outputs: 'Named PDF drawings, STEP/IGES 3D models, clean laser-cut DXF flat patterns & ZIP release sets',
+  },
+  {
+    code: 'MODULE 02',
+    title: 'Automatic BOM Generation',
+    summary:
+      'Pull accurate multi-level or parts-only Bills of Materials directly from 3D CAD properties into your Excel template.',
+    inputs: '3D Assembly tree & custom properties (Part No, Material, Spec, Weight, Cut Size)',
+    outputs: 'Formatted Excel/CSV BOM grouped by Make, Bought-out, Sheet Metal & Fasteners',
+  },
+  {
+    code: 'MODULE 03',
+    title: 'BOM Comparison & Revision Diff',
+    summary:
+      'Stop checking long Excel BOMs line by line. Automatically detect every change between two revisions or two BOM files.',
+    inputs: 'Old vs. New BOM, Drawing BOM vs. 3D Model BOM, or Customer BOM sheet',
+    outputs: 'Color-coded difference report: Added, Removed, Qty Changed & Description Changed',
+  },
+  {
+    code: 'MODULE 04',
+    title: 'Title Block & Custom Property Batch Editor',
+    summary:
+      'Update project numbers, revision notes, approvals, material specs, and part descriptions across 100+ files in one run.',
+    inputs: 'Target CAD folder or Excel master property sheet',
+    outputs: 'Updated 3D models & 2D drawing title blocks with zero missed sheets',
+  },
+  {
+    code: 'MODULE 05',
+    title: 'Design Rule, Weight & Duplicate Checks',
+    summary:
+      'Catch engineering mistakes before releasing drawings to purchase or fabrication, and stop recreating existing parts.',
+    inputs: 'Company CAD naming rules, standard property checklist & existing part folder',
+    outputs: 'Pre-release error checklist, weight/material summary & similar-part match report',
+  },
+  {
+    code: 'MODULE 06',
+    title: 'Customized CAD Automation (As Per Request)',
+    summary:
+      'Built from mechanical design engineering experience—any repetitive CAD step you do daily can be automated for your team.',
+    inputs: 'Your current manual CAD workflow, sample files & desired output format',
+    outputs: 'Dedicated one-click utility tailored to your SOLIDWORKS, Solid Edge, or AutoCAD',
+  },
+];
+
+export const ERP_STACK_TAGS = [
+  'ERP BOM vs 3D CAD Compare',
+  'Custom Web Applications',
+  'Read-Only SQL / API / ODBC',
+  'Excel / CSV Automation',
+  'MIS & Power BI Ready',
+];
 
 export const ERP_FLOW_STEPS = [
-  { num: '01', title: 'CONNECT', sub: 'SQL / API' },
-  { num: '02', title: 'EXTRACT', sub: 'Bulk records' },
-  { num: '03', title: 'PROCESS', sub: 'Python / pandas' },
-  { num: '04', title: 'DELIVER', sub: 'Reports / dashboards' },
+  { num: '01', title: 'READ INPUTS', sub: '3D CAD + ERP data' },
+  { num: '02', title: 'MATCH CODES', sub: 'Part codes & qty' },
+  { num: '03', title: 'AUTOMATE', sub: 'Web app & MIS rules' },
+  { num: '04', title: 'DELIVER', sub: 'Browser portal / Excel' },
 ];
 
 export const ERP_USE_CASES = [
-  'Inventory analysis',
-  'Purchase history',
-  'Production reports',
-  'Multi-ERP data',
+  'ERP BOM vs 3D CAD compare',
+  'Custom web enterprise portals',
+  'Inventory & shortage tracking',
+  'Purchase & production MIS',
 ];
 
 export const ERP_TOOLS = [
   {
-    code: 'TOOL 01 / MATERIAL CONTROL',
-    title: 'Material Shortage Dashboard',
-    icon: 'grid',
-    description:
-      'Know which production orders are at risk because of missing materials. Combine stock, BOM demand, allocations and incoming purchase orders in one actionable view.',
-    dataRequired: 'Item master · BOM · stock · allocations · open POs · production orders',
-    whatYouGet: 'Shortage quantity · affected orders · priority list · purchase action report',
-    footerTag: 'INVENTORY + PRODUCTION',
-    serviceValue: 'ERP SQL / API data integration',
-  },
-  {
-    code: 'TOOL 02 / PURCHASE CONTROL',
-    title: 'Purchase Order Pending Dashboard',
+    code: 'TOOL 01 / ERP ↔ 3D CAD COMPARISON',
+    title: 'ERP BOM vs. 3D CAD Part Code Comparison',
     icon: 'swap',
     description:
-      'See what suppliers still need to deliver, which PO lines are overdue and where delayed material may affect production. Reduce manual follow-up across multiple ERP screens.',
-    dataRequired: 'PO header and lines · receipt history · supplier master · promised dates',
-    whatYouGet: 'Open PO quantity · overdue days · supplier-wise pending list · follow-up sheet',
-    footerTag: 'PURCHASE + SUPPLIER FOLLOW-UP',
-    serviceValue: 'Bulk ERP data extraction',
+      'Automatically compare all ERP BOM part codes, item descriptions, units, and quantities against your 3D CAD assembly BOM within minimum time—eliminating manual line-by-line checking.',
+    dataRequired: '3D CAD assembly / drawing BOM · ERP BOM structure · ERP item code master',
+    whatYouGet: 'Matched & mismatched part codes · missing ERP/CAD items · qty variance sheet',
+    footerTag: '3D CAD + ERP CODE CHECK',
+    serviceValue: 'ERP BOM vs 3D CAD code comparison',
   },
   {
-    code: 'TOOL 03 / INVENTORY VALUE',
-    title: 'Slow-Moving & Dead Stock Analyzer',
+    code: 'TOOL 02 / CUSTOM WEB APPLICATIONS',
+    title: 'Customized Web & Enterprise Systems',
+    icon: 'globe',
+    description:
+      'Browser-based internal web apps and enterprise management portals built strictly around your customer requirement—for order tracking, BOM/item search, workflow approvals, and live operational dashboards.',
+    dataRequired: 'Your workflow rules · user roles · Excel/ERP data sources · reporting needs',
+    whatYouGet: 'Custom browser-based app · multi-user login · live search, forms & Excel/PDF exports',
+    footerTag: 'CUSTOM WEB SYSTEM',
+    serviceValue: 'Custom web & enterprise application',
+  },
+  {
+    code: 'TOOL 03 / MATERIAL CONTROL',
+    title: 'Material Shortage & Inventory Analyzer',
+    icon: 'grid',
+    description:
+      'Know which production orders are at risk because of missing materials, and identify slow-moving or dead stock by combining stock, BOM demand, consumption, and open purchase orders.',
+    dataRequired: 'Item master · BOM · stock · allocations · open POs · production orders',
+    whatYouGet: 'Shortage quantity · affected orders · slow/dead stock list · purchase action sheet',
+    footerTag: 'INVENTORY + PRODUCTION',
+    serviceValue: 'ERP SQL / API data & MIS automation',
+  },
+  {
+    code: 'TOOL 04 / PURCHASE & DELIVERY CONTROL',
+    title: 'Pending PO & Order Delivery Risk Tracker',
     icon: 'clock',
     description:
-      'Identify materials that have not moved for months, highlight ageing inventory and estimate the value tied up in unused stock—so teams can review, reuse or rationalise it.',
-    dataRequired: 'Stock balance · material issues/consumption · last movement · item cost',
-    whatYouGet: 'Ageing buckets · last-use date · stock value · slow/dead stock review list',
-    footerTag: 'INVENTORY + WORKING CAPITAL',
-    serviceValue: 'Python automation and custom MIS reports',
+      'Track overdue supplier deliveries alongside customer sales orders at risk of missing promised dates—linking purchase follow-up, production status, and dispatch readiness.',
+    dataRequired: 'PO lines · supplier master · sales orders · production & dispatch status',
+    whatYouGet: 'Overdue PO list · supplier follow-up sheet · at-risk customer orders & escalation view',
+    footerTag: 'PURCHASE + DELIVERY CONTROL',
+    serviceValue: 'ERP SQL / API data & MIS automation',
+  },
+];
+
+export const DEMO_OUTPUT_TABS = [
+  {
+    id: 'cad-export',
+    label: '01 / Auto Export & BOM',
+    title: 'Sample Auto CAD Export + Extracted Excel BOM',
+    subtitle: 'Illustrative demo output generated from a sample conveyor frame assembly',
+    columns: ['Part Code', 'Description', 'Material', 'Qty', 'Auto Exports', 'Status'],
+    rows: [
+      ['FRM-101-R2', 'Main Side Frame LH', 'MS IS2062 (6mm)', '2', 'PDF · STEP · DXF', 'EXPORTED'],
+      ['PLT-204-R1', 'Drive Motor Mounting Plate', 'SS 304 (8mm)', '1', 'PDF · STEP · DXF', 'EXPORTED'],
+      ['SHF-308-R0', 'Idler Roller Shaft Ø35', 'EN8', '4', 'PDF · STEP', 'EXPORTED'],
+      ['STD-BRG-04', 'Pillow Block Bearing UCP206', 'Bought-Out', '8', 'BOM Row Only', 'MATCHED'],
+    ],
+    footnote: 'Files named automatically as PartCode_Rev.ext in organized PDF / STEP / DXF folders.',
   },
   {
-    code: 'TOOL 04 / CUSTOMER DELIVERY',
-    title: 'Customer Order Delivery Risk Dashboard',
-    icon: 'target',
+    id: 'bom-compare',
+    label: '02 / BOM Comparison',
+    title: 'Sample BOM Comparison Report (Rev A vs. Rev B)',
+    subtitle: 'Illustrative demo diff detecting changes between two assembly revisions',
+    columns: ['Part Code', 'Item Description', 'Rev A Qty', 'Rev B Qty', 'Change Type', 'Action'],
+    rows: [
+      ['FRM-101-R2', 'Main Side Frame LH', '2', '2', 'REV UPDATED', 'Re-issue DXF/PDF'],
+      ['GUS-118-R0', 'Corner Stiffener Rib (4mm)', '0', '6', 'ADDED', 'Create ERP Item'],
+      ['PLT-204-R1', 'Drive Motor Mounting Plate', '2', '1', 'QTY CHANGED (-1)', 'Update PO Qty'],
+      ['COV-090-R0', 'Legacy Chain Guard', '1', '0', 'REMOVED', 'Hold Fabrication'],
+    ],
+    footnote: 'Eliminates line-by-line Excel checking across large multi-level machine BOMs.',
+  },
+  {
+    id: 'erp-cad',
+    label: '03 / ERP vs. 3D CAD Check',
+    title: 'Sample ERP BOM vs. 3D CAD Part Code Verification',
+    subtitle: 'Illustrative demo audit comparing ERP BOM codes against 3D assembly structure',
+    columns: ['Part Code', '3D CAD Qty', 'ERP BOM Qty', 'Unit', 'Check Result', 'Next Step'],
+    rows: [
+      ['FRM-101-R2', '2', '2', 'NOS', 'MATCHED', 'Ready for Release'],
+      ['GUS-118-R0', '6', '—', 'NOS', 'MISSING IN ERP', 'Add Code in ERP'],
+      ['PLT-204-R1', '1', '2', 'NOS', 'QTY MISMATCH', 'Correct ERP BOM'],
+      ['FST-M10-30', '—', '24', 'NOS', 'EXTRA IN ERP', 'Verify Hardware'],
+    ],
+    footnote: 'Compares all ERP item codes, units, and quantities against 3D CAD in minimum time.',
+  },
+  {
+    id: 'web-app',
+    label: '04 / Custom Web Portal',
+    title: 'Sample Browser-Based Enterprise Tracking Web App',
+    subtitle: 'Illustrative demo view of a custom multi-user browser portal built to workflow',
+    columns: ['Work Order', 'Machine / Assembly', 'CAD Release', 'ERP BOM Check', 'Stage', 'Owner'],
+    rows: [
+      ['WO-2041', 'Infeed Belt Conveyor 3.2m', 'PDF/STEP/DXF Ready', '100% Matched', 'IN FABRICATION', 'Design Team'],
+      ['WO-2042', 'Carton Packer Sub-Frame', 'Rev B Updated', '2 Code Mismatches', 'PENDING CHECK', 'Purchase / Engg'],
+      ['WO-2043', 'SS Hopper & Chute Unit', 'DXF Flat Exported', '100% Matched', 'LASER CUTTING', 'Production'],
+      ['WO-2044', 'Rotary Indexing Table', 'In Progress', 'Pending CAD Export', '3D MODELLING', 'Mechanical Engg'],
+    ],
+    footnote: 'Accessible from any company browser with role-based logins, search filters & Excel export.',
+  },
+];
+
+export const ENGAGEMENT_MODELS = [
+  {
+    code: 'OPTION 01 / START SMALL',
+    title: 'Pilot / Single-Task Trial',
     description:
-      'Spot customer orders that may miss their promised dates by connecting sales demand with material availability, production progress, purchase delays and dispatch status.',
-    dataRequired: 'Sales orders · due dates · stock · production status · open POs · dispatch',
-    whatYouGet: 'At-risk orders · risk reason · pending quantity · action and escalation list',
-    footerTag: 'SALES + PRODUCTION + PURCHASE',
-    serviceValue: 'Python automation and custom MIS reports',
+      'Pick one repetitive bottleneck—such as batch PDF/STEP/DXF export for one machine or comparing one assembly BOM against your ERP—and verify the time saved before scaling.',
+  },
+  {
+    code: 'OPTION 02 / ONE-TIME BUILD',
+    title: 'Custom CAD Tool or Web App',
+    description:
+      'Scope a dedicated CAD macro, BOM comparison tool, or customized browser-based web portal built to your exact templates, naming rules, and approval workflow.',
+  },
+  {
+    code: 'OPTION 03 / ONGOING SUPPORT',
+    title: 'Continuous Automation Partner',
+    description:
+      'Ongoing updates whenever your CAD version upgrades, drawing title blocks change, new ERP fields are added, or new mechanical design / reporting needs arise.',
   },
 ];
 
 export const INDUSTRIES = [
+  'Machine building & SPM',
   'Packaging machinery',
-  'Conveyor systems',
-  'Material handling',
+  'Conveyor & material handling',
+  'Sheet metal & fabrication',
   'Industrial automation',
-  'Machine building',
-  'Manufacturing',
-  'Maintenance engineering',
-  'Product development',
+  'Process equipment',
+  'Manufacturing & job shops',
+  'Product engineering teams',
 ];
 
 export const APPROACH_STEPS = [
   {
-    code: '01 / LISTEN',
-    title: 'Understand',
-    description: 'Discuss the machine, component or workflow issue and the outcome you need.',
+    code: '01 / UNDERSTAND',
+    title: 'Map the manual bottleneck',
+    description: 'Review your repetitive CAD exports, BOM checks, ERP reports, or web app needs.',
   },
   {
-    code: '02 / REVIEW',
-    title: 'Assess',
-    description: 'Review samples, drawings, files, measurements, constraints and feasibility.',
+    code: '02 / ASSESS',
+    title: 'Check CAD, ERP & user workflow',
+    description: 'Verify CAD versions, part properties, read-only ERP access, and role requirements.',
   },
   {
-    code: '03 / DEFINE',
-    title: 'Agree',
-    description: 'Confirm scope, deliverables, assumptions, timeline and commercial terms.',
+    code: '03 / BUILD',
+    title: 'Customize to your exact rules',
+    description: 'Develop the exact automation or web system around your templates, codes, and workflow.',
   },
   {
     code: '04 / DELIVER',
-    title: 'Develop',
-    description: 'Complete the agreed engineering work and review the result with you.',
+    title: 'Test & deploy with your team',
+    description: 'Validate on real assemblies, ERP records, or browser workflows with clear usage steps.',
   },
 ];
 
 export const FAQS = [
   {
-    q: 'Do you provide OEM-authorised service?',
-    a: 'No. MECHVANTA is an independent engineering support initiative and is not claiming to represent or be authorised by any OEM. We assess each request and take on work only where it is technically and commercially appropriate.',
+    q: 'What does MECHAUTOSYNC provide?',
+    a: 'MECHAUTOSYNC provides CAD workflow automation (SOLIDWORKS, Siemens Solid Edge, AutoCAD), ERP data & business automation (including fast ERP BOM vs. 3D CAD part-code comparison), customized browser-based web applications built to customer requirements, and practical mechanical design & reverse-engineering support.',
   },
   {
-    q: 'Do you own a 3D scanning machine?',
-    a: 'Our current reverse-engineering workflow is based on physical inspection and manual measurement using suitable instruments. We can also review customer-provided scan data. Specialist 3D scanning can be explored through an external service partner when a project requires it.',
+    q: 'Which CAD software and tasks can you automate?',
+    a: 'We work with SOLIDWORKS, Siemens Solid Edge, AutoCAD, and compatible CAD platforms. Common automations include one-click PDF, STEP, and DXF saving (including sheet-metal flat patterns), automatic BOM generation into Excel, BOM revision comparison, batch title-block and custom property updates, release checks, and custom tools built around your company workflow.',
   },
   {
-    q: 'What do you need to recreate a component?',
-    a: 'Ideally, a physical sample and information about its function, critical dimensions, material and application. Existing drawings, photographs or scan data can also help. The feasibility and achievable accuracy depend on the component and available references.',
+    q: 'How do you protect confidential CAD drawings and ERP data?',
+    a: 'As a mechanical design engineer, confidentiality is built into how we work. Your 3D models, 2D manufacturing drawings, BOMs, and ERP structures remain strictly private, and we are ready to sign an NDA before reviewing project files or sample data.',
   },
   {
-    q: 'Which CAD platforms do you support?',
-    a: 'Our automation focus is SolidWorks, Solid Edge and AutoCAD. The exact scope depends on the software edition, version, available APIs and the customer’s licensing environment.',
+    q: 'Do you also build customized web browsing applications?',
+    a: 'Yes. Alongside CAD and ERP automation, we develop customized browser-based web applications and internal enterprise portals tailored to your business workflow—such as order tracking, BOM and item lookup portals, production/purchase status dashboards, approval workflows, and Excel/PDF export tools accessible right from a web browser.',
   },
   {
-    q: 'Can you work on a small initial project?',
-    a: 'Yes. A clearly defined pilot or single-component assignment can be a practical way to evaluate requirements, communication and deliverables before considering a larger engagement.',
+    q: 'How does ERP BOM vs. 3D CAD comparison save time?',
+    a: 'Instead of an engineer or purchase coordinator manually checking hundreds of part codes in Excel, our automated comparison cross-checks all ERP BOM part codes, item descriptions, units, and quantities against your 3D CAD assembly within minimum time—immediately listing missing codes, quantity mismatches, and unapproved changes.',
   },
   {
-    q: 'Can you extract data from any ERP system?',
-    a: 'We assess each ERP individually. Integration depends on the system, hosting model, database technology, customer permissions and vendor terms. We use approved APIs, read-only SQL access, ODBC or other supported methods. We do not bypass ERP security or alter live records as part of a data-extraction engagement.',
+    q: 'Do you support remote clients outside Ahmedabad?',
+    a: 'Yes. While we are based in Ahmedabad, Gujarat (India), we provide remote CAD automation, ERP data integration, custom web application development, and engineering support for clients across India and worldwide.',
   },
   {
-    q: 'How do we start?',
-    a: 'Share a short description of the problem and, where appropriate, non-confidential photographs, drawings or sample information. We can then discuss the next steps and whether the work is a suitable fit.',
+    q: 'Is ERP data integration safe for our live ERP database?',
+    a: 'Yes. We use authorised read-only SQL views, approved APIs, or ODBC connections (or exported ERP BOM/item sheets if preferred) to compare data and generate MIS dashboards without altering live ERP records.',
   },
 ];
 
 export const ENQUIRY_SERVICE_OPTIONS = [
-  'OEM-independent engineering support',
-  'CAD software automation',
-  'Measurement-based reverse engineering',
-  'ERP SQL / API data integration',
-  'Bulk ERP data extraction',
-  'Python automation and custom MIS reports',
+  'CAD automation (PDF / STEP / DXF / BOM)',
+  'BOM generation & BOM comparison',
+  'ERP BOM vs 3D CAD code comparison',
+  'Custom web & enterprise application',
+  'Custom CAD tool / macro request',
+  'ERP SQL / API data & MIS automation',
+  'Mechanical design & reverse engineering',
   'Not sure yet – discuss my challenge',
 ];

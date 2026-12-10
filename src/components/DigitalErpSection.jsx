@@ -1,5 +1,5 @@
 import { motion } from 'framer-motion';
-import { ArrowLeftRight, Clock, LayoutGrid, Target } from 'lucide-react';
+import { ArrowLeftRight, Clock, Globe, LayoutGrid, Target } from 'lucide-react';
 import {
   ERP_FLOW_STEPS,
   ERP_STACK_TAGS,
@@ -12,6 +12,7 @@ const TOOL_ICONS = {
   swap: ArrowLeftRight,
   clock: Clock,
   target: Target,
+  globe: Globe,
 };
 
 export default function DigitalErpSection({ onSelectService }) {
@@ -36,25 +37,27 @@ export default function DigitalErpSection({ onSelectService }) {
             viewport={{ once: true, amount: 0.2 }}
             transition={{ duration: reducedMotion ? 0 : 0.55 }}
           >
-            <div className="eyebrow mono">05 / Industrial digital solutions</div>
+            <div className="eyebrow mono">04 / ERP automation &amp; custom web apps</div>
             <h2>
-              Your ERP has the data.{' '}
+              Compare ERP BOMs with 3D CAD.{' '}
               <em style={{ color: '#8da91b', fontStyle: 'normal' }}>
-                We make it work for you.
+                Build custom web systems.
               </em>
             </h2>
             <p>
-              Manufacturing teams hold years of records inside ERP systems, yet standard
-              screens rarely provide the bulk exports or cross-module views needed daily.
-              Where supported and permitted, we connect via read-only SQL, approved APIs,
-              or ODBC and use Python to clean, combine, and automate reporting without
-              changing live ERP records.
+              Checking ERP BOM part codes, item descriptions, and quantities against
+              3D CAD assemblies manually takes hours and risks wrong material ordering.
+              Where permitted, MECHAUTOSYNC connects via read-only SQL, approved APIs,
+              or ODBC to compare every ERP BOM part code with your 3D CAD software
+              automatically—and builds customized browser-based web applications,
+              internal enterprise portals, and shortage/PO dashboards around your
+              exact customer requirements.
             </p>
 
             {/* Compact Dark Pipeline Strip */}
             <div className="digital-mini-pipeline">
               <div className="digital-mini-head mono">
-                <span>FROM LOCKED-IN RECORDS TO USEFUL DECISIONS</span>
+                <span>AUTOMATIC 3D CAD &amp; ERP CODE VERIFICATION</span>
                 <span style={{ color: '#d5f34a' }}>READ-ONLY</span>
               </div>
               <div className="digital-flow">
@@ -81,7 +84,7 @@ export default function DigitalErpSection({ onSelectService }) {
               <button
                 type="button"
                 className="btn"
-                onClick={() => scrollToContact('ERP SQL / API data integration')}
+                onClick={() => scrollToContact('ERP BOM vs 3D CAD code comparison')}
               >
                 Discuss ERP data requirements <span aria-hidden="true">↗</span>
               </button>
@@ -92,10 +95,10 @@ export default function DigitalErpSection({ onSelectService }) {
           <div className="digital-right-col">
             <div className="erp-studio-header">
               <span className="mono" style={{ color: '#5e6258', fontSize: 10 }}>
-                FOUR EVERYDAY ERP PROBLEMS // FOUR CLEARER DECISIONS
+                ERP CODE COMPARISON // CUSTOM WEB APPS // BUSINESS AUTOMATION
               </span>
               <span className="mono" style={{ color: '#8da91b', fontSize: 10 }}>
-                CUSTOM DASHBOARDS
+                CUSTOM BUILT TO REQUIREMENT
               </span>
             </div>
 
@@ -151,10 +154,10 @@ export default function DigitalErpSection({ onSelectService }) {
             </div>
 
             <div className="erp-delivery-note">
-              <strong>How delivery works:</strong> MECHVANTA reviews your ERP tables or
-              approved APIs, field meanings, and data quality first. Illustrative scope
-              only—outputs depend on authorised read-only access and ERP structure; no
-              live ERP records are changed.
+              <strong>How delivery works:</strong> MECHAUTOSYNC reviews your 3D CAD BOM
+              structure alongside ERP tables or approved APIs first. Outputs depend on
+              authorised read-only access and ERP structure; no live ERP records are
+              changed.
             </div>
           </div>
         </div>

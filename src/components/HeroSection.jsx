@@ -39,8 +39,8 @@ function IsometricStudySvg({ reducedMotion }) {
         <path d="M105 60V430M540 60V430" strokeDasharray="4 8" />
       </g>
       <g fill="#D5F34A" fontFamily="DM Mono, monospace" fontSize="11">
-        <text x="90" y="55">ASSEMBLY LOGIC</text>
-        <text x="435" y="430">3D / CAD</text>
+        <text x="90" y="55">AUTO PDF / STEP / DXF</text>
+        <text x="385" y="430">ERP &amp; 3D CAD COMPARE</text>
         <text x="470" y="95">01—04</text>
       </g>
     </motion.svg>
@@ -80,7 +80,7 @@ export default function HeroSection() {
 
   return (
     <>
-      <section ref={heroRef} className="hero">
+      <section id="home" ref={heroRef} className="hero">
         <div className="wrap hero-grid">
           <motion.div
             variants={containerVariants}
@@ -89,31 +89,32 @@ export default function HeroSection() {
             style={reducedMotion ? undefined : { y: copyY }}
           >
             <motion.div variants={itemVariants} className="eyebrow mono">
-              Engineering support for industry
+              CAD automation &amp; ERP business solutions
             </motion.div>
 
             <motion.h1 variants={itemVariants}>
-              When support stops. <em>We step in.</em>
+              Automate CAD tasks. <em>Connect your ERP.</em>
             </motion.h1>
 
             <motion.p variants={itemVariants} className="hero-copy">
-              Machines, components and engineering work should not become a dead end when
-              OEM support is unavailable. MECHVANTA helps manufacturers move forward with
-              practical engineering support, CAD automation and measurement-based reverse
-              engineering.
+              Built by mechanical design engineering expertise, MECHAUTOSYNC automates
+              daily repetitive work in SOLIDWORKS, Siemens Solid Edge, and AutoCAD—auto
+              saving PDF, STEP, and DXF files, generating and comparing BOMs, verifying
+              all ERP BOM part codes against 3D assemblies in minimum time, and building
+              customized web applications tailored to your business.
             </motion.p>
 
             <motion.div variants={itemVariants} className="hero-actions">
-              <a className="btn" href="#services">
-                EXPLORE OUR CAPABILITIES <span aria-hidden="true">↗</span>
+              <a className="btn" href="#cad">
+                SEE CAD AUTOMATION DETAILS <span aria-hidden="true">↗</span>
               </a>
-              <a className="btn secondary" href="#contact">
-                TELL US YOUR CHALLENGE <span aria-hidden="true">↗</span>
+              <a className="btn secondary" href="#digital">
+                ERP &amp; WEB SOLUTIONS <span aria-hidden="true">↗</span>
               </a>
             </motion.div>
 
             <motion.div variants={itemVariants} className="hero-note">
-              PRACTICAL ENGINEERING · CLEAR SCOPE · CUSTOMER-LED DELIVERY
+              AUTO PDF / STEP / DXF · AUTO BOM &amp; COMPARE · ERP CODE CHECK · CUSTOM WEB APPS
             </motion.div>
           </motion.div>
 
@@ -125,8 +126,8 @@ export default function HeroSection() {
             transition={{ duration: reducedMotion ? 0 : 0.65, ease: [0.22, 1, 0.36, 1] }}
           >
             <div className="hero-art-top">
-              <div className="art-label mono">MECHANICAL SYSTEM / STUDY 001</div>
-              <div className="art-index mono">MV—001 / ENGINEERING</div>
+              <div className="art-label mono">CAD + ERP AUTOMATION / STUDY 001</div>
+              <div className="art-index mono">MAS—001 / ENGINEERING</div>
             </div>
 
             <div className="hero-art-stage">
@@ -134,8 +135,8 @@ export default function HeroSection() {
             </div>
 
             <div className="hero-art-bottom mono">
-              <span>ENGINEERING THAT MOVES WORK FORWARD</span>
-              <span>01 / 03</span>
+              <span>AUTO EXPORTS · AUTO BOM · ERP CODE CHECK</span>
+              <span>01 / 04</span>
             </div>
           </motion.div>
         </div>

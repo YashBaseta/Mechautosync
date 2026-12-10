@@ -3,8 +3,10 @@ import { motion } from 'framer-motion';
 import { Check, Copy } from 'lucide-react';
 import {
   contactConfig,
+  getPhoneHref,
   getWhatsAppUrl,
   isEmailConfigured,
+  isPhoneConfigured,
   isWhatsAppConfigured,
 } from '../config/contactConfig';
 import { ENQUIRY_SERVICE_OPTIONS } from '../data/mechvantaData';
@@ -28,6 +30,8 @@ export default function ContactSection({ selectedService = '', onSelectService }
 
   const activeService = selectedService || ENQUIRY_SERVICE_OPTIONS[0];
   const emailReady = isEmailConfigured();
+  const phoneReady = isPhoneConfigured();
+  const phoneHref = phoneReady ? getPhoneHref() : '';
   const whatsappReady = isWhatsAppConfigured();
 
   const validate = () => {
@@ -124,7 +128,7 @@ export default function ContactSection({ selectedService = '', onSelectService }
         if (!response.ok) throw new Error(`HTTP ${response.status}`);
         setStatus({
           type: 'info',
-          text: 'Your enquiry has been delivered to the configured MECHVANTA endpoint.',
+          text: 'Your enquiry has been delivered to the configured MECHAUTOSYNC endpoint.',
         });
         setForm(INITIAL_FORM);
       } catch {
@@ -146,7 +150,7 @@ export default function ContactSection({ selectedService = '', onSelectService }
       return;
     }
 
-    const subject = encodeURIComponent(`MECHVANTA enquiry – ${activeService}`);
+    const subject = encodeURIComponent(`MECHAUTOSYNC enquiry – ${activeService}`);
     const body = encodeURIComponent(formatSummary());
     window.location.href = `mailto:${contactConfig.enquiryEmail}?subject=${subject}&body=${body}`;
     setStatus({
@@ -156,7 +160,7 @@ export default function ContactSection({ selectedService = '', onSelectService }
   };
 
   const whatsappHref = whatsappReady
-    ? getWhatsAppUrl(`Hello MECHVANTA, I would like to discuss: ${activeService}`)
+    ? getWhatsAppUrl(`Hello MECHAUTOSYNC, I would like to discuss: ${activeService}`)
     : '';
 
   return (
@@ -168,18 +172,29 @@ export default function ContactSection({ selectedService = '', onSelectService }
           viewport={{ once: true, amount: 0.2 }}
           transition={{ duration: reducedMotion ? 0 : 0.55 }}
         >
-          <div className="eyebrow mono">08 / Start a conversation</div>
+          <div className="eyebrow mono">09 / Start a conversation</div>
           <h2>What is holding your engineering work back?</h2>
           <p className="contact-intro-copy">
-            Tell us what has stopped, what needs to be recreated or which CAD or ERP data
-            task is consuming too much time. We will review the information and discuss a
-            practical next step.
+            Tell us which repetitive CAD task (PDF/STEP/DXF exports, auto BOM, BOM
+            comparison), ERP BOM code check, customized web application, or engineering
+            tool you need. We will review your workflow and suggest a practical solution.
           </p>
 
           <div className="contact-meta-block">
             <p className="mono" style={{ margin: 0 }}>
-              MECHVANTA · ENGINEERING BEYOND OEM
+              MECHAUTOSYNC · CAD AUTOMATION &amp; ERP SOLUTIONS
             </p>
+            <span style={{ fontSize: 13 }}>
+              Ahmedabad, Gujarat (On-Site) · Remote Support Across India &amp; Worldwide
+            </span>
+            {phoneReady && (
+              <span style={{ fontSize: 13 }}>
+                Phone:{' '}
+                <a href={phoneHref} style={{ fontWeight: 700, textDecoration: 'underline' }}>
+                  {contactConfig.phoneDisplay}
+                </a>
+              </span>
+            )}
             <span style={{ fontSize: 13 }}>
               {emailReady
                 ? `Direct email: ${contactConfig.enquiryEmail}`
@@ -196,6 +211,15 @@ export default function ContactSection({ selectedService = '', onSelectService }
                 CHAT ON WHATSAPP <span aria-hidden="true">↗</span>
               </a>
             )}
+          </div>
+
+          <div className="nda-trust-box">
+            <div className="nda-trust-title mono">NDA &amp; DATA CONFIDENTIALITY</div>
+            <p>
+              Your 3D CAD models, 2D drawings, BOM sheets, and ERP records remain strictly
+              confidential. We sign an NDA before file sharing and work with read-only
+              ERP connections only.
+            </p>
           </div>
         </motion.div>
 

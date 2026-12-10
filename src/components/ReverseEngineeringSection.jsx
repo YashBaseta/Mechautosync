@@ -6,7 +6,7 @@ export default function ReverseEngineeringSection() {
   const reducedMotion = usePrefersReducedMotion();
 
   return (
-    <section className="detail">
+    <section className="detail" id="reverse">
       <div className="wrap detail-grid">
         <motion.div
           initial={reducedMotion ? { opacity: 1 } : { opacity: 0, x: -22 }}
@@ -14,7 +14,7 @@ export default function ReverseEngineeringSection() {
           viewport={{ once: true, amount: 0.2 }}
           transition={{ duration: reducedMotion ? 0 : 0.55 }}
         >
-          <div className="eyebrow mono">03 / From component to drawing</div>
+          <div className="eyebrow mono">06 / From component to drawing</div>
           <h2>
             A physical part.
             <br />

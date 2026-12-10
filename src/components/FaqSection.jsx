@@ -20,10 +20,10 @@ export default function FaqSection() {
           viewport={{ once: true, amount: 0.2 }}
           transition={{ duration: reducedMotion ? 0 : 0.55 }}
         >
-          <div className="eyebrow mono">07 / Common questions</div>
+          <div className="eyebrow mono">08 / Common questions</div>
           <h2>Good work starts with clarity.</h2>
           <p style={{ fontSize: 13, lineHeight: 1.8, color: '#6c7066' }}>
-            A few answers to help you understand how MECHVANTA can engage with your team.
+            A few answers to help you understand how MECHAUTOSYNC works with your engineering and ERP teams.
           </p>
         </motion.div>
 

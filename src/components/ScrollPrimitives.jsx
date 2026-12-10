@@ -4,14 +4,16 @@ import { usePrefersReducedMotion } from '../hooks/usePrefersReducedMotion';
 
 const RULER_SECTIONS = [
   { id: 'home', code: '00', label: 'HERO' },
-  { id: 'about', code: '01', label: 'WHO' },
-  { id: 'services', code: '02', label: 'WORK' },
-  { id: 'cad', code: '04', label: 'CAD' },
-  { id: 'digital', code: '05', label: 'ERP' },
+  { id: 'about', code: '01', label: 'ABOUT' },
+  { id: 'services', code: '02', label: 'SERVICES' },
+  { id: 'cad', code: '03', label: 'CAD' },
+  { id: 'digital', code: '04', label: 'ERP' },
+  { id: 'samples', code: '04+', label: 'DEMO' },
   { id: 'industries', code: '05', label: 'IND' },
-  { id: 'method', code: '06', label: 'METHOD' },
-  { id: 'faq', code: '07', label: 'FAQ' },
-  { id: 'contact', code: '08', label: 'TALK' },
+  { id: 'reverse', code: '06', label: 'DRAWING' },
+  { id: 'method', code: '07', label: 'METHOD' },
+  { id: 'faq', code: '08', label: 'FAQ' },
+  { id: 'contact', code: '09', label: 'CONTACT' },
 ];
 
 export function ScrollRulerRail() {

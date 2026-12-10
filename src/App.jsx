@@ -4,10 +4,11 @@ import { ScrollRulerRail } from './components/ScrollPrimitives';
 import HeroSection from './components/HeroSection';
 import IntroSection from './components/IntroSection';
 import ServicesSection from './components/ServicesSection';
-import ReverseEngineeringSection from './components/ReverseEngineeringSection';
 import CadAutomationSection from './components/CadAutomationSection';
 import DigitalErpSection from './components/DigitalErpSection';
+import SamplePreviewSection from './components/SamplePreviewSection';
 import IndustriesSection from './components/IndustriesSection';
+import ReverseEngineeringSection from './components/ReverseEngineeringSection';
 import WorkflowSection from './components/WorkflowSection';
 import FaqSection from './components/FaqSection';
 import ContactSection from './components/ContactSection';
@@ -29,10 +30,11 @@ export default function App() {
         <HeroSection />
         <IntroSection />
         <ServicesSection onSelectService={setSelectedService} />
-        <ReverseEngineeringSection />
         <CadAutomationSection />
         <DigitalErpSection onSelectService={setSelectedService} />
+        <SamplePreviewSection />
         <IndustriesSection />
+        <ReverseEngineeringSection />
         <WorkflowSection />
         <FaqSection />
         <ContactSection

@@ -5,35 +5,35 @@ import { usePrefersReducedMotion } from '../hooks/usePrefersReducedMotion';
 const ABOUT_CAPABILITIES = [
   {
     code: '01',
-    title: 'Engineering Support',
-    Icon: Wrench,
+    title: 'CAD Automation & Custom Workflows',
+    Icon: Cpu,
     description:
-      'OEM-independent engineering assistance for discontinued or unavailable components, mechanical problem assessment, and production or maintenance-related technical support.',
-    terms: ['OEM-Independent', 'Technical Assessment', 'Maintenance Support'],
+      'Automate repetitive work in SOLIDWORKS, Siemens Solid Edge, AutoCAD, and other CAD software—batch PDF, STEP, and DXF saving, automatic BOM generation, BOM comparison, title-block updates, and custom tools built to your request.',
+    terms: ['Auto PDF / STEP / DXF', 'Auto BOM & Compare', 'SOLIDWORKS & Solid Edge'],
   },
   {
     code: '02',
-    title: 'Reverse Engineering & CAD Design',
-    Icon: Box,
+    title: 'ERP BOM vs. 3D CAD Code Comparison',
+    Icon: Database,
     description:
-      'Physical component inspection, manual dimensional measurement, 3D CAD model reconstruction, mechanical modelling, and 2D manufacturing drawings—working with samples, photos, drawings, or customer-provided scan data.',
-    terms: ['Dimensional Measurement', '3D CAD Reconstruction', '2D Drawings'],
+      'Automatically compare all ERP BOM part codes, item descriptions, units, and quantities against your 3D CAD assembly or drawing BOM within minimum time—catching missing part codes, wrong quantities, and revision gaps before release.',
+    terms: ['ERP vs 3D CAD Check', 'Part Code Verification', 'Minimum-Time Audit'],
   },
   {
     code: '03',
-    title: 'CAD Automation & Software Solutions',
-    Icon: Cpu,
+    title: 'ERP Automation & Custom Web Apps',
+    Icon: Wrench,
     description:
-      'Custom automation tools and workflows for SOLIDWORKS, Siemens Solid Edge, and AutoCAD—covering part data extraction, duplicate/similar part search, engineering rule checks, change impact analysis, and batch reporting.',
-    terms: ['SOLIDWORKS', 'Solid Edge & AutoCAD', 'Rule & Impact Checks'],
+      'Customized browser-based web applications built as per customer requirements (order/workflow tracking, BOM portals, multi-user dashboards), alongside read-only SQL/API/ODBC ERP extraction, Excel/CSV automation, and MIS reporting.',
+    terms: ['Custom Web Apps', 'SQL / API / ODBC', 'MIS & Power BI'],
   },
   {
     code: '04',
-    title: 'ERP Data & Business Automation',
-    Icon: Database,
+    title: 'Mechanical Design & Reverse Engineering',
+    Icon: Box,
     description:
-      'Authorised ERP integration via read-only SQL, approved APIs, or ODBC, paired with bulk extraction, Python data processing, Excel/CSV automation, MIS reporting, inventory/purchase/production analysis, and Power BI-ready preparation.',
-    terms: ['SQL / API / ODBC', 'Python & Excel/CSV', 'MIS & Multi-ERP Prep'],
+      'Practical mechanical design engineering support, physical component inspection and measurement, 3D CAD reconstruction, and 2D manufacturing drawings—helping teams when OEM support or drawings are unavailable.',
+    terms: ['Mechanical Design', '3D CAD Reconstruction', '2D Drawings'],
   },
 ];
 
@@ -85,13 +85,13 @@ export default function IntroSection() {
           transition={{ duration: reducedMotion ? 0 : 0.6, ease: [0.22, 1, 0.36, 1] }}
         >
           <div className="intro-rail">
-            <div className="eyebrow mono">01 / About MECHVANTA</div>
+            <div className="eyebrow mono">01 / About MECHAUTOSYNC</div>
 
             {/* Engineering Architecture Schematic Card */}
             <div className="intro-schematic" aria-hidden="true">
               <div className="intro-schematic-head mono">
                 <span>OPERATING MODEL</span>
-                <span>THREE DISCIPLINES</span>
+                <span>CAD + ERP AUTOMATION</span>
               </div>
               <svg viewBox="0 0 300 170" width="100%" height="150" fill="none">
                 <rect x="8" y="8" width="284" height="154" stroke="#454A40" strokeDasharray="3 4" />
@@ -115,11 +115,11 @@ export default function IntroSection() {
                 />
                 <rect x="20" y="34" width="84" height="34" fill="#171916" stroke="#D5F34A" />
                 <text x="62" y="55" textAnchor="middle" fill="#F1F0E9" fontSize="8.5" fontFamily="DM Mono, monospace">
-                  MECHANICAL
+                  3D CAD / BOM
                 </text>
                 <rect x="20" y="102" width="84" height="34" fill="#171916" stroke="#AEB4A3" />
                 <text x="62" y="123" textAnchor="middle" fill="#F1F0E9" fontSize="8.5" fontFamily="DM Mono, monospace">
-                  CAD &amp; API
+                  AUTO EXPORT
                 </text>
                 <rect x="196" y="68" width="84" height="34" fill="#D5F34A" />
                 <text x="238" y="89" textAnchor="middle" fill="#171916" fontSize="8.5" fontWeight="700" fontFamily="DM Mono, monospace">
@@ -128,33 +128,31 @@ export default function IntroSection() {
                 <circle cx="130" cy="85" r="5" fill="#E64E36" />
               </svg>
               <p className="intro-schematic-note">
-                We work alongside existing engineering and production teams, developing
-                solutions based on actual equipment, software, data, and operational
-                needs.
+                We connect real mechanical design workflows directly with automated
+                exports, BOM checks, and clean ERP data—saving hours per assembly.
               </p>
             </div>
           </div>
 
           <div className="intro-overview">
-            <h2>Engineering Support, CAD Automation &amp; Industrial Data Solutions.</h2>
+            <h2>CAD Automation, Custom Web Apps &amp; ERP Solutions.</h2>
             <p className="intro-lead">
-              MECHVANTA provides independent engineering and digital support to
-              manufacturing businesses, machine builders, and industrial maintenance
-              teams. Our services cover mechanical engineering support, measurement-based
-              reverse engineering, 3D CAD modelling, custom CAD software automation, and
-              authorised ERP data integration.
+              MECHAUTOSYNC is built from real mechanical design engineering experience—helping
+              manufacturing companies and design departments automate repetitive work inside
+              SOLIDWORKS, Siemens Solid Edge, AutoCAD, and other CAD software, connect ERP
+              data cleanly, and launch customized browser-based web applications.
             </p>
             <p>
-              We help businesses resolve machinery and component challenges when original
-              OEM support or design documentation is unavailable, automate repetitive CAD
-              operations across design departments, and extract structured information from
-              authorised ERP databases for reporting and analysis.
+              Design engineers lose hours every week manually saving PDF, STEP, and DXF
+              files (including sheet-metal flat patterns), typing Bills of Materials into
+              Excel, comparing revised BOMs, and cross-checking ERP part codes line by
+              line. We turn those manual steps into fast, customized one-click tools built
+              around your exact company standards.
             </p>
             <p>
-              By combining practical mechanical engineering knowledge with CAD
-              technologies, SQL, and Python-based automation, we help make engineering and
-              business workflows more structured and accessible—adding focused technical
-              capacity alongside your team based on clear project requirements.
+              From automated drawing release packages and minimum-time ERP BOM vs. 3D CAD
+              part-code comparison to bespoke browser-based business portals and MIS
+              dashboards, MECHAUTOSYNC delivers practical solutions tailored to your team.
             </p>
 
             <div className="intro-cta-row">
@@ -162,7 +160,7 @@ export default function IntroSection() {
                 DISCUSS YOUR REQUIREMENT <span aria-hidden="true">↗</span>
               </a>
               <span className="mono intro-cta-hint">
-                SCOPED BY TECHNICAL FEASIBILITY &amp; AVAILABLE INPUTS
+                NDA PROTECTED · ON-SITE AHMEDABAD &amp; REMOTE WORLDWIDE
               </span>
             </div>
           </div>
@@ -221,7 +219,7 @@ export default function IntroSection() {
           <div className="about-approach-head">
             <div>
               <div className="eyebrow mono">PROJECT APPROACH</div>
-              <h3>How MECHVANTA evaluates and delivers work</h3>
+              <h3>How MECHAUTOSYNC evaluates and delivers work</h3>
             </div>
             <p className="about-approach-disclaimer">
               Project scope depends on technical feasibility, available references,
