@@ -29,7 +29,7 @@ export default function WorkflowSection() {
           transition={{ duration: reducedMotion ? 0 : 0.55 }}
         >
           <div>
-            <div className="eyebrow mono">07 / How we work</div>
+            <div className="eyebrow mono">06 / How we work</div>
             <h2>Clear steps. No guesswork.</h2>
           </div>
           <p>

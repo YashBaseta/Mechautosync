@@ -10,7 +10,7 @@ export const contactConfig = {
   location: 'Ahmedabad, India',
 
   // Replace with official enquiry email (e.g. 'contact@mechautosync.com')
-  enquiryEmail: '',
+  enquiryEmail: 'info@mechautosync.in',
 
   // Replace with digits only including country code (e.g. '9198XXXXXXXX') to enable direct WhatsApp links
   whatsappNumber: '',

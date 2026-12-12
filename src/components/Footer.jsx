@@ -1,12 +1,4 @@
-import { ArrowUp, ArrowUpRight, Mail, MapPin, Phone, ShieldCheck } from 'lucide-react';
-import {
-  contactConfig,
-  getPhoneHref,
-  getWhatsAppUrl,
-  isEmailConfigured,
-  isPhoneConfigured,
-  isWhatsAppConfigured,
-} from '../config/contactConfig';
+import { ArrowUp, ArrowUpRight, ShieldCheck } from 'lucide-react';
 import { BrandLogo } from './Navbar';
 
 const CURRENT_YEAR = new Date().getFullYear();
@@ -20,7 +12,7 @@ const PRIMARY_LINKS = [
 
 const RESOURCE_LINKS = [
   { href: '#samples', label: 'Demo Outputs' },
-  { href: '#reverse', label: 'Design & Drawing' },
+  { href: '#industries', label: 'Industries' },
   { href: '#method', label: 'Approach' },
   { href: '#faq', label: 'FAQ' },
 ];
@@ -35,14 +27,6 @@ const STACK_TAGS = [
 ];
 
 export default function Footer() {
-  const emailReady = isEmailConfigured();
-  const phoneReady = isPhoneConfigured();
-  const phoneHref = phoneReady ? getPhoneHref() : '';
-  const whatsappReady = isWhatsAppConfigured();
-  const whatsappUrl = whatsappReady
-    ? getWhatsAppUrl('Hello MECHAUTOSYNC, we would like to discuss a CAD/ERP automation requirement.')
-    : '';
-
   return (
     <footer className="site-footer">
       <div className="wrap">
@@ -87,48 +71,6 @@ export default function Footer() {
               ))}
             </ul>
           </nav>
-
-          <div className="foot-col foot-contact-col">
-            <div className="foot-col-title mono">03 / STUDIO &amp; CONTACT</div>
-            <div className="foot-location">
-              <MapPin size={14} className="foot-location-icon" aria-hidden="true" />
-              <div>
-                <strong>Ahmedabad, Gujarat, India</strong>
-                <span>Remote support across India &amp; worldwide</span>
-              </div>
-            </div>
-
-            {phoneReady && (
-              <a className="foot-direct-link" href={phoneHref}>
-                <Phone size={13} className="foot-direct-icon" aria-hidden="true" />
-                <span>{contactConfig.phoneDisplay}</span>
-              </a>
-            )}
-
-            {emailReady && (
-              <a className="foot-direct-link" href={`mailto:${contactConfig.enquiryEmail}`}>
-                <Mail size={13} className="foot-direct-icon" aria-hidden="true" />
-                <span>{contactConfig.enquiryEmail}</span>
-              </a>
-            )}
-
-            {whatsappReady && (
-              <a
-                className="foot-direct-link"
-                href={whatsappUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <span>WhatsApp Support</span>
-                <ArrowUpRight size={13} aria-hidden="true" />
-              </a>
-            )}
-
-            <a className="foot-cta mono" href="#contact">
-              <span>START A PROJECT BRIEF</span>
-              <ArrowUpRight size={14} aria-hidden="true" />
-            </a>
-          </div>
         </div>
 
         <div className="foot-stack-bar" aria-label="Supported platforms and outputs">

@@ -4,7 +4,6 @@ export const NAV_LINKS = [
   { id: 'cad', label: 'CAD AUTOMATION' },
   { id: 'digital', label: 'ERP & WEB APPS' },
   { id: 'samples', label: 'DEMO OUTPUTS' },
-  { id: 'reverse', label: 'DRAWING & 3D' },
   { id: 'faq', label: 'FAQ' },
 ];
 
@@ -45,29 +44,6 @@ export const CAPABILITIES = [
     serviceValue: 'Custom web & enterprise application',
     description:
       'Customized browser-based enterprise web applications built to your workflow (order tracking, inventory/BOM portals, approval & MIS dashboards), read-only ERP SQL/API reporting, plus custom CAD tools and 2D/3D mechanical design.',
-  },
-];
-
-export const REVERSE_STEPS = [
-  {
-    step: '01',
-    title: 'Inspect & understand',
-    description: 'Review component condition, function, reference data and critical features.',
-  },
-  {
-    step: '02',
-    title: 'Measure & record',
-    description: 'Capture accessible dimensions using suitable measurement instruments.',
-  },
-  {
-    step: '03',
-    title: 'Build the 3D CAD model',
-    description: 'Recreate geometry and review key dimensions with the customer.',
-  },
-  {
-    step: '04',
-    title: 'Prepare 2D drawings',
-    description: 'Create agreed manufacturing drawings, STEP/DXF deliverables and BOMs.',
   },
 ];
 

@@ -8,7 +8,6 @@ import CadAutomationSection from './components/CadAutomationSection';
 import DigitalErpSection from './components/DigitalErpSection';
 import SamplePreviewSection from './components/SamplePreviewSection';
 import IndustriesSection from './components/IndustriesSection';
-import ReverseEngineeringSection from './components/ReverseEngineeringSection';
 import WorkflowSection from './components/WorkflowSection';
 import FaqSection from './components/FaqSection';
 import ContactSection from './components/ContactSection';
@@ -34,7 +33,6 @@ export default function App() {
         <DigitalErpSection onSelectService={setSelectedService} />
         <SamplePreviewSection />
         <IndustriesSection />
-        <ReverseEngineeringSection />
         <WorkflowSection />
         <FaqSection />
         <ContactSection

@@ -10,10 +10,9 @@ const RULER_SECTIONS = [
   { id: 'digital', code: '04', label: 'ERP' },
   { id: 'samples', code: '04+', label: 'DEMO' },
   { id: 'industries', code: '05', label: 'IND' },
-  { id: 'reverse', code: '06', label: 'DRAWING' },
-  { id: 'method', code: '07', label: 'METHOD' },
-  { id: 'faq', code: '08', label: 'FAQ' },
-  { id: 'contact', code: '09', label: 'CONTACT' },
+  { id: 'method', code: '06', label: 'METHOD' },
+  { id: 'faq', code: '07', label: 'FAQ' },
+  { id: 'contact', code: '08', label: 'CONTACT' },
 ];
 
 export function ScrollRulerRail() {

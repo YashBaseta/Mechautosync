@@ -172,7 +172,7 @@ export default function ContactSection({ selectedService = '', onSelectService }
           viewport={{ once: true, amount: 0.2 }}
           transition={{ duration: reducedMotion ? 0 : 0.55 }}
         >
-          <div className="eyebrow mono">09 / Start a conversation</div>
+          <div className="eyebrow mono">08 / Start a conversation</div>
           <h2>What is holding your engineering work back?</h2>
           <p className="contact-intro-copy">
             Tell us which repetitive CAD task (PDF/STEP/DXF exports, auto BOM, BOM
