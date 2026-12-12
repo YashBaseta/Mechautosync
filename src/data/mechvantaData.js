@@ -246,7 +246,7 @@ export const DEMO_OUTPUT_TABS = [
     subtitle: 'Illustrative demo output generated from a sample conveyor frame assembly',
     columns: ['Part Code', 'Description', 'Material', 'Qty', 'Auto Exports', 'Status'],
     rows: [
-      ['FRM-101-R2', 'Main Side Frame LH', 'MS IS2062 (6mm)', '2', 'PDF · STEP · DXF', 'EXPORTED'],
+      ['SRM-101-R2', 'Main Side Frame LH', 'MS IS2062 (6mm)', '2', 'PDF · STEP · DXF', 'EXPORTED'],
       ['PLT-204-R1', 'Drive Motor Mounting Plate', 'SS 304 (8mm)', '1', 'PDF · STEP · DXF', 'EXPORTED'],
       ['SHF-308-R0', 'Idler Roller Shaft Ø35', 'EN8', '4', 'PDF · STEP', 'EXPORTED'],
       ['STD-BRG-04', 'Pillow Block Bearing UCP206', 'Bought-Out', '8', 'BOM Row Only', 'MATCHED'],
@@ -260,7 +260,7 @@ export const DEMO_OUTPUT_TABS = [
     subtitle: 'Illustrative demo diff detecting changes between two assembly revisions',
     columns: ['Part Code', 'Item Description', 'Rev A Qty', 'Rev B Qty', 'Change Type', 'Action'],
     rows: [
-      ['FRM-101-R2', 'Main Side Frame LH', '2', '2', 'REV UPDATED', 'Re-issue DXF/PDF'],
+      ['SRM-101-R2', 'Main Side Frame LH', '2', '2', 'REV UPDATED', 'Re-issue DXF/PDF'],
       ['GUS-118-R0', 'Corner Stiffener Rib (4mm)', '0', '6', 'ADDED', 'Create ERP Item'],
       ['PLT-204-R1', 'Drive Motor Mounting Plate', '2', '1', 'QTY CHANGED (-1)', 'Update PO Qty'],
       ['COV-090-R0', 'Legacy Chain Guard', '1', '0', 'REMOVED', 'Hold Fabrication'],
@@ -274,7 +274,7 @@ export const DEMO_OUTPUT_TABS = [
     subtitle: 'Illustrative demo audit comparing ERP BOM codes against 3D assembly structure',
     columns: ['Part Code', '3D CAD Qty', 'ERP BOM Qty', 'Unit', 'Check Result', 'Next Step'],
     rows: [
-      ['FRM-101-R2', '2', '2', 'NOS', 'MATCHED', 'Ready for Release'],
+      ['SRM-101-R2', '2', '2', 'NOS', 'MATCHED', 'Ready for Release'],
       ['GUS-118-R0', '6', '—', 'NOS', 'MISSING IN ERP', 'Add Code in ERP'],
       ['PLT-204-R1', '1', '2', 'NOS', 'QTY MISMATCH', 'Correct ERP BOM'],
       ['FST-M10-30', '—', '24', 'NOS', 'EXTRA IN ERP', 'Verify Hardware'],
