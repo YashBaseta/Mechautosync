@@ -1,39 +1,39 @@
 import { motion } from 'framer-motion';
-import { Box, Cpu, Database, Wrench } from 'lucide-react';
+import { Cpu, Database, Layers, Wrench } from 'lucide-react';
 import { usePrefersReducedMotion } from '../hooks/usePrefersReducedMotion';
 
 const ABOUT_CAPABILITIES = [
   {
     code: '01',
-    title: 'CAD Automation & Custom Workflows',
-    Icon: Cpu,
+    title: 'Custom ERP Development',
+    Icon: Layers,
     description:
-      'Automate repetitive work in SOLIDWORKS, Siemens Solid Edge, AutoCAD, and other CAD software—batch PDF, STEP, and DXF saving, automatic BOM generation, BOM comparison, title-block updates, and custom tools built to your request.',
-    terms: ['Auto PDF / STEP / DXF', 'Auto BOM & Compare', 'SOLIDWORKS & Solid Edge'],
+      'End-to-end ERP software built around your exact manufacturing and business processes—covering Production, Inventory, Purchase, Sales, Job Work & Vendor management, Accounts, and Management Dashboards.',
+    terms: ['Custom Modules', 'Web & On-Premise', 'Management BI'],
   },
   {
     code: '02',
-    title: 'ERP BOM vs. 3D CAD Code Comparison',
-    Icon: Database,
+    title: 'Existing ERP Customization & Automation',
+    Icon: Wrench,
     description:
-      'Automatically compare all ERP BOM part codes, item descriptions, units, and quantities against your 3D CAD assembly or drawing BOM within minimum time—catching missing part codes, wrong quantities, and revision gaps before release.',
-    terms: ['ERP vs 3D CAD Check', 'Part Code Verification', 'Minimum-Time Audit'],
+      'Extend your current ERP without replacing it—add missing modules, approval workflows, custom Excel/PDF reports, email alerts, and SQL, API, Excel, or CAD integrations.',
+    terms: ['SQL / API / Excel', 'Approval Workflows', 'Read-Only Safe'],
   },
   {
     code: '03',
-    title: 'ERP Automation & Custom Web Apps',
-    Icon: Wrench,
+    title: 'CAD Automation & Batch Exports',
+    Icon: Cpu,
     description:
-      'Customized browser-based web applications built as per customer requirements (order/workflow tracking, BOM portals, multi-user dashboards), alongside read-only SQL/API/ODBC ERP extraction, Excel/CSV automation, and MIS reporting.',
-    terms: ['Custom Web Apps', 'SQL / API / ODBC', 'MIS & Power BI'],
+      'Automate repetitive work in SOLIDWORKS, Siemens Solid Edge, and AutoCAD—batch PDF, STEP, and DXF saving, automatic BOM generation, BOM comparison, title-block updates, and custom tools built to your request.',
+    terms: ['Auto PDF / STEP / DXF', 'Auto BOM & Compare', 'SOLIDWORKS & Solid Edge'],
   },
   {
     code: '04',
-    title: 'Mechanical Design & Reverse Engineering',
-    Icon: Box,
+    title: 'ERP BOM vs. 3D CAD & Custom Web Apps',
+    Icon: Database,
     description:
-      'Practical mechanical design engineering support, physical component inspection and measurement, 3D CAD reconstruction, and 2D manufacturing drawings—helping teams when OEM support or drawings are unavailable.',
-    terms: ['Mechanical Design', '3D CAD Reconstruction', '2D Drawings'],
+      'Automatically compare ERP BOM part codes, item descriptions, and quantities against 3D CAD assemblies, and launch browser-based portals for order tracking, inventory, and MIS reporting.',
+    terms: ['ERP vs 3D CAD Check', 'Custom Web Apps', 'Part Code Audit'],
   },
 ];
 
@@ -41,12 +41,12 @@ const APPROACH_LIFECYCLE = [
   {
     step: '01',
     title: 'Understand Requirement',
-    detail: 'Clarify the actual machine, CAD, or reporting objective.',
+    detail: 'Clarify your operational, ERP workflow, CAD, or reporting objective.',
   },
   {
     step: '02',
     title: 'Review Available Inputs',
-    detail: 'Examine drawings, physical samples, CAD versions, and data sources.',
+    detail: 'Examine existing ERP tables, spreadsheets, CAD assemblies, and data sources.',
   },
   {
     step: '03',
@@ -91,7 +91,7 @@ export default function IntroSection() {
             <div className="intro-schematic" aria-hidden="true">
               <div className="intro-schematic-head mono">
                 <span>OPERATING MODEL</span>
-                <span>CAD + ERP AUTOMATION</span>
+                <span>CUSTOM ERP + CAD SYNC</span>
               </div>
               <svg viewBox="0 0 300 170" width="100%" height="150" fill="none">
                 <rect x="8" y="8" width="284" height="154" stroke="#454A40" strokeDasharray="3 4" />
@@ -115,44 +115,44 @@ export default function IntroSection() {
                 />
                 <rect x="20" y="34" width="84" height="34" fill="#171916" stroke="#D5F34A" />
                 <text x="62" y="55" textAnchor="middle" fill="#F1F0E9" fontSize="8.5" fontFamily="DM Mono, monospace">
-                  3D CAD / BOM
+                  CUSTOM ERP
                 </text>
                 <rect x="20" y="102" width="84" height="34" fill="#171916" stroke="#AEB4A3" />
                 <text x="62" y="123" textAnchor="middle" fill="#F1F0E9" fontSize="8.5" fontFamily="DM Mono, monospace">
-                  AUTO EXPORT
+                  3D CAD / BOM
                 </text>
                 <rect x="196" y="68" width="84" height="34" fill="#D5F34A" />
                 <text x="238" y="89" textAnchor="middle" fill="#171916" fontSize="8.5" fontWeight="700" fontFamily="DM Mono, monospace">
-                  ERP &amp; DATA
+                  UNIFIED OPS
                 </text>
                 <circle cx="130" cy="85" r="5" fill="#E64E36" />
               </svg>
               <p className="intro-schematic-note">
-                We connect real mechanical design workflows directly with automated
-                exports, BOM checks, and clean ERP data—saving hours per assembly.
+                We unify customized ERP workflows, existing ERP extensions, and automated
+                3D CAD exports into one dependable operational backbone.
               </p>
             </div>
           </div>
 
           <div className="intro-overview">
-            <h2>CAD Automation, Custom Web Apps &amp; ERP Solutions.</h2>
+            <h2>Custom ERP, CAD Automation &amp; Engineering Software.</h2>
             <p className="intro-lead">
-              MECHAUTOSYNC is built from real mechanical design engineering experience—helping
-              manufacturing companies and design departments automate repetitive work inside
-              SOLIDWORKS, Siemens Solid Edge, AutoCAD, and other CAD software, connect ERP
-              data cleanly, and launch customized browser-based web applications.
+              MECHAUTOSYNC builds practical, customized ERP software and mechanical CAD
+              automation for manufacturing businesses—connecting shop-floor operations,
+              management reporting, and design engineering into one cohesive workflow.
             </p>
             <p>
-              Design engineers lose hours every week manually saving PDF, STEP, and DXF
-              files (including sheet-metal flat patterns), typing Bills of Materials into
-              Excel, comparing revised BOMs, and cross-checking ERP part codes line by
-              line. We turn those manual steps into fast, customized one-click tools built
-              around your exact company standards.
+              Whether you need a complete Custom ERP designed around production,
+              inventory, purchase, sales, job work, and accounts—or want to extend an
+              existing ERP with new modules, SQL/API/CAD integrations, dashboards, and
+              automated alerts—we develop practical systems around how your team actually
+              works.
             </p>
             <p>
-              From automated drawing release packages and minimum-time ERP BOM vs. 3D CAD
-              part-code comparison to bespoke browser-based business portals and MIS
-              dashboards, MECHAUTOSYNC delivers practical solutions tailored to your team.
+              Built from hands-on SOLIDWORKS, Siemens Solid Edge, and AutoCAD engineering
+              experience, we also eliminate repetitive CAD tasks with batch PDF/STEP/DXF
+              exports, automated BOM comparison, and minimum-time ERP BOM vs. 3D CAD
+              part-code verification.
             </p>
 
             <div className="intro-cta-row">

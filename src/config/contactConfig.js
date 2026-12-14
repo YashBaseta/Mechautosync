@@ -16,7 +16,7 @@ export const contactConfig = {
   whatsappNumber: '',
 
   // Optional human-readable phone display string when verified
-  phoneDisplay: '+91 9328211922',
+  phoneDisplay: '',
 
   // Fast (~300ms) Web3Forms access key (get a free key at https://web3forms.com for info@mechautosync.in)
   web3formsAccessKey: 'b12ddd2a-323a-42d9-9ba8-1e9e2c92b4dc',
