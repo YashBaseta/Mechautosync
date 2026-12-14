@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { motion } from 'framer-motion';
-import { Check, Copy } from 'lucide-react';
+import { Check, Copy, Loader2 } from 'lucide-react';
 import {
   contactConfig,
   getPhoneHref,
@@ -117,27 +117,54 @@ export default function ContactSection({ selectedService = '', onSelectService }
 
     setErrors({});
 
-    if (contactConfig.enquiryApiEndpoint) {
+    const useWeb3Forms = Boolean(contactConfig.web3formsAccessKey);
+    const submitUrl = useWeb3Forms
+      ? 'https://api.web3forms.com/submit'
+      : contactConfig.enquiryApiEndpoint;
+
+    if (submitUrl) {
+      const controller = new AbortController();
+      const timeoutId = setTimeout(() => controller.abort(), 12000);
       try {
         setSubmitting(true);
-        const response = await fetch(contactConfig.enquiryApiEndpoint, {
+        setStatus({
+          type: 'info',
+          text: 'Sending your enquiry directly to MECHAUTOSYNC...',
+        });
+
+        const payload = useWeb3Forms
+          ? {
+              access_key: contactConfig.web3formsAccessKey,
+              from_name: 'MECHAUTOSYNC Website',
+              subject: `MECHAUTOSYNC Enquiry – ${activeService}`,
+              name: form.name.trim(),
+              company: form.company.trim() || 'Not specified',
+              email: form.email.trim(),
+              phone: form.phone.trim() || 'Not specified',
+              service: activeService,
+              message: form.message.trim(),
+            }
+          : {
+              name: form.name.trim(),
+              company: form.company.trim() || 'Not specified',
+              email: form.email.trim(),
+              phone: form.phone.trim() || 'Not specified',
+              service: activeService,
+              message: form.message.trim(),
+              _subject: `MECHAUTOSYNC Enquiry – ${activeService}`,
+              _replyto: form.email.trim(),
+              _captcha: 'false',
+            };
+
+        const response = await fetch(submitUrl, {
           method: 'POST',
+          keepalive: true,
+          signal: controller.signal,
           headers: {
             'Content-Type': 'application/json',
             Accept: 'application/json',
           },
-          body: JSON.stringify({
-            name: form.name.trim(),
-            company: form.company.trim() || 'Not specified',
-            email: form.email.trim(),
-            phone: form.phone.trim() || 'Not specified',
-            service: activeService,
-            message: form.message.trim(),
-            _subject: `MECHAUTOSYNC Enquiry – ${activeService}`,
-            _replyto: form.email.trim(),
-            _captcha: 'false',
-            _template: 'table',
-          }),
+          body: JSON.stringify(payload),
         });
         const data = await response.json().catch(() => null);
         const apiRejected =
@@ -151,15 +178,19 @@ export default function ContactSection({ selectedService = '', onSelectService }
         });
         setForm(INITIAL_FORM);
       } catch (err) {
+        const isTimeout = err instanceof DOMException && err.name === 'AbortError';
         const detail =
-          err instanceof Error && err.message && !err.message.startsWith('HTTP ')
-            ? ` (${err.message})`
-            : '';
+          isTimeout
+            ? ' (request timed out)'
+            : err instanceof Error && err.message && !err.message.startsWith('HTTP ')
+              ? ` (${err.message})`
+              : '';
         setStatus({
           type: 'warn',
           text: `Could not submit the enquiry right now${detail}. Please try again or email ${contactConfig.enquiryEmail}.`,
         });
       } finally {
+        clearTimeout(timeoutId);
         setSubmitting(false);
       }
       return;
@@ -360,7 +391,14 @@ export default function ContactSection({ selectedService = '', onSelectService }
 
           <div className="submit-row">
             <button className="submit" type="submit" disabled={submitting}>
-              {submitting ? 'SUBMITTING...' : 'SUBMIT ENQUIRY ↗'}
+              {submitting ? (
+                <span className="submit-loading">
+                  <Loader2 size={14} className="submit-spinner" aria-hidden="true" />
+                  <span>SUBMITTING...</span>
+                </span>
+              ) : (
+                'SUBMIT ENQUIRY ↗'
+              )}
             </button>
             <button
               type="button"

@@ -1824,9 +1824,31 @@ select {
   transition: background-color 0.22s ease, color 0.22s ease;
 }
 
-.submit:hover {
+.submit:hover:not(:disabled) {
   background: var(--acid-ink);
   color: var(--ink);
+}
+
+.submit:disabled {
+  opacity: 0.82;
+  cursor: wait;
+}
+
+.submit-loading {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.submit-spinner {
+  animation: submit-spin 0.8s linear infinite;
+}
+
+@keyframes submit-spin {
+  to {
+    transform: rotate(360deg);
+  }
 }
 
 .form-feedback {

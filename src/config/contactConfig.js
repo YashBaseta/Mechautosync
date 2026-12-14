@@ -18,7 +18,10 @@ export const contactConfig = {
   // Optional human-readable phone display string when verified
   phoneDisplay: '+91 9328211922',
 
-  // Direct form submission endpoint (FormSubmit AJAX forwards submissions directly to enquiryEmail;
+  // Fast (~300ms) Web3Forms access key (get a free key at https://web3forms.com for info@mechautosync.in)
+  web3formsAccessKey: 'b12ddd2a-323a-42d9-9ba8-1e9e2c92b4dc',
+
+  // Fallback direct form submission endpoint (FormSubmit AJAX forwards directly to enquiryEmail;
   // replace with Web3Forms, Formspree, or a custom backend URL anytime)
   enquiryApiEndpoint: 'https://formsubmit.co/ajax/info@mechautosync.in',
 };
