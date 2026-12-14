@@ -122,19 +122,42 @@ export default function ContactSection({ selectedService = '', onSelectService }
         setSubmitting(true);
         const response = await fetch(contactConfig.enquiryApiEndpoint, {
           method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ ...form, service: activeService }),
+          headers: {
+            'Content-Type': 'application/json',
+            Accept: 'application/json',
+          },
+          body: JSON.stringify({
+            name: form.name.trim(),
+            company: form.company.trim() || 'Not specified',
+            email: form.email.trim(),
+            phone: form.phone.trim() || 'Not specified',
+            service: activeService,
+            message: form.message.trim(),
+            _subject: `MECHAUTOSYNC Enquiry – ${activeService}`,
+            _replyto: form.email.trim(),
+            _captcha: 'false',
+            _template: 'table',
+          }),
         });
-        if (!response.ok) throw new Error(`HTTP ${response.status}`);
+        const data = await response.json().catch(() => null);
+        const apiRejected =
+          data && (data.success === false || data.success === 'false');
+        if (!response.ok || apiRejected) {
+          throw new Error(data?.message || `HTTP ${response.status}`);
+        }
         setStatus({
           type: 'info',
-          text: 'Your enquiry has been delivered to the configured MECHAUTOSYNC endpoint.',
+          text: 'Thank you! Your enquiry has been submitted directly to MECHAUTOSYNC. We will get back to you shortly.',
         });
         setForm(INITIAL_FORM);
-      } catch {
+      } catch (err) {
+        const detail =
+          err instanceof Error && err.message && !err.message.startsWith('HTTP ')
+            ? ` (${err.message})`
+            : '';
         setStatus({
           type: 'warn',
-          text: 'Could not reach the configured enquiry endpoint. Please try again or use direct email.',
+          text: `Could not submit the enquiry right now${detail}. Please try again or email ${contactConfig.enquiryEmail}.`,
         });
       } finally {
         setSubmitting(false);
@@ -337,7 +360,7 @@ export default function ContactSection({ selectedService = '', onSelectService }
 
           <div className="submit-row">
             <button className="submit" type="submit" disabled={submitting}>
-              {submitting ? 'SENDING...' : 'PREPARE ENQUIRY EMAIL ↗'}
+              {submitting ? 'SUBMITTING...' : 'SUBMIT ENQUIRY ↗'}
             </button>
             <button
               type="button"
@@ -351,10 +374,9 @@ export default function ContactSection({ selectedService = '', onSelectService }
           </div>
 
           <div className="notice">
-            This form validates your brief and opens your email application when
-            configured in <code>src/config/contactConfig.js</code>. Do not send
-            confidential drawings or proprietary files until an appropriate sharing
-            arrangement is agreed.
+            Your enquiry is submitted directly from this page without opening an email
+            application. Do not share confidential drawings or proprietary files until an
+            appropriate NDA or sharing arrangement is agreed.
           </div>
         </motion.form>
       </div>

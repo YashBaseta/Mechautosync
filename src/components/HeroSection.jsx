@@ -1,7 +1,24 @@
 import { useRef } from 'react';
-import { motion, useScroll, useTransform } from 'framer-motion';
-import { TICKER_ITEMS } from '../data/mechvantaData';
+import { motion } from 'framer-motion';
 import { usePrefersReducedMotion } from '../hooks/usePrefersReducedMotion';
+
+const OVERVIEW_PILLARS = [
+  {
+    code: '01',
+    title: 'Batch CAD Exports',
+    detail: 'Auto PDF drawings, STEP 3D files & laser-ready DXF flat patterns.',
+  },
+  {
+    code: '02',
+    title: 'BOM & Code Audit',
+    detail: 'Compare 3D CAD assemblies against ERP BOM part codes in seconds.',
+  },
+  {
+    code: '03',
+    title: 'Custom Web Portals',
+    detail: 'Browser-based order tracking, approval & MIS reporting apps.',
+  },
+];
 
 function IsometricStudySvg({ reducedMotion }) {
   return (
@@ -9,7 +26,7 @@ function IsometricStudySvg({ reducedMotion }) {
       viewBox="0 0 650 470"
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
-      style={{ width: '100%', maxHeight: 350 }}
+      style={{ width: '100%', maxHeight: 320 }}
       animate={reducedMotion ? undefined : { y: [0, -8, 0] }}
       transition={{ duration: 6, repeat: Infinity, ease: 'easeInOut' }}
       role="img"
@@ -51,110 +68,73 @@ export default function HeroSection() {
   const heroRef = useRef(null);
   const reducedMotion = usePrefersReducedMotion();
 
-  const { scrollYProgress } = useScroll({
-    target: heroRef,
-    offset: ['start start', 'end start'],
-  });
-
-  const copyY = useTransform(scrollYProgress, [0, 1], [0, -28]);
-  const stageY = useTransform(scrollYProgress, [0, 1], [0, 26]);
-
-  const containerVariants = {
-    hidden: { opacity: 0 },
-    visible: {
-      opacity: 1,
-      transition: { staggerChildren: reducedMotion ? 0 : 0.08 },
-    },
-  };
-
-  const itemVariants = {
-    hidden: reducedMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: 18 },
-    visible: {
-      opacity: 1,
-      y: 0,
-      transition: { duration: reducedMotion ? 0 : 0.55, ease: [0.22, 1, 0.36, 1] },
-    },
-  };
-
-  const repeatedTicker = [...TICKER_ITEMS, ...TICKER_ITEMS];
-
   return (
-    <>
-      <section id="home" ref={heroRef} className="hero">
-        <div className="wrap hero-grid">
-          <motion.div
-            variants={containerVariants}
-            initial="hidden"
-            animate="visible"
-            style={reducedMotion ? undefined : { y: copyY }}
-          >
-            <motion.div variants={itemVariants} className="eyebrow mono">
-              CAD automation &amp; ERP business solutions
-            </motion.div>
+    <section id="home" ref={heroRef} className="cad-overview-band">
+      <div className="wrap cad-overview-grid">
+        <motion.div
+          initial={reducedMotion ? { opacity: 1 } : { opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.2 }}
+          transition={{ duration: reducedMotion ? 0 : 0.55 }}
+        >
+          <div className="eyebrow mono">CAD automation &amp; engineering bridge</div>
 
-            <motion.h1 variants={itemVariants}>
-              Automate CAD tasks. <em>Connect your ERP.</em>
-            </motion.h1>
+          <h2>
+            Automate CAD tasks. <em>Connect your ERP.</em>
+          </h2>
 
-            <motion.p variants={itemVariants} className="hero-copy">
-              Built by mechanical design engineering expertise, MECHAUTOSYNC automates
-              daily repetitive work in SOLIDWORKS, Siemens Solid Edge, and AutoCAD—auto
-              saving PDF, STEP, and DXF files, generating and comparing BOMs, verifying
-              all ERP BOM part codes against 3D assemblies in minimum time, and building
-              customized web applications tailored to your business.
-            </motion.p>
+          <p className="cad-overview-copy">
+            Built by mechanical design engineering expertise, MECHAUTOSYNC automates
+            daily repetitive work in SOLIDWORKS, Siemens Solid Edge, and AutoCAD—auto
+            saving PDF, STEP, and DXF files, generating and comparing BOMs, verifying
+            all ERP BOM part codes against 3D assemblies in minimum time, and building
+            customized web applications tailored to your business.
+          </p>
 
-            <motion.div variants={itemVariants} className="hero-actions">
-              <a className="btn" href="#cad">
-                SEE CAD AUTOMATION DETAILS <span aria-hidden="true">↗</span>
-              </a>
-              <a className="btn secondary" href="#digital">
-                ERP &amp; WEB SOLUTIONS <span aria-hidden="true">↗</span>
-              </a>
-            </motion.div>
+          <div className="cad-overview-pillars">
+            {OVERVIEW_PILLARS.map((pillar) => (
+              <div key={pillar.code} className="cad-overview-pillar">
+                <span className="mono">{pillar.code} /</span>
+                <div>
+                  <strong>{pillar.title}</strong>
+                  <p>{pillar.detail}</p>
+                </div>
+              </div>
+            ))}
+          </div>
 
-            <motion.div variants={itemVariants} className="hero-note">
-              AUTO PDF / STEP / DXF · AUTO BOM &amp; COMPARE · ERP CODE CHECK · CUSTOM WEB APPS
-            </motion.div>
-          </motion.div>
+          <div className="hero-actions">
+            <a className="btn" href="#cad">
+              SEE CAD AUTOMATION DETAILS <span aria-hidden="true">↗</span>
+            </a>
+            <a className="btn secondary" href="#digital">
+              ERP &amp; WEB SOLUTIONS <span aria-hidden="true">↗</span>
+            </a>
+          </div>
+        </motion.div>
 
-          <motion.div
-            className="hero-art"
-            initial={reducedMotion ? { opacity: 1 } : { opacity: 0, scale: 0.98 }}
-            animate={{ opacity: 1, scale: 1 }}
-            style={reducedMotion ? undefined : { y: stageY }}
-            transition={{ duration: reducedMotion ? 0 : 0.65, ease: [0.22, 1, 0.36, 1] }}
-          >
-            <div className="hero-art-top">
-              <div className="art-label mono">CAD + ERP AUTOMATION / STUDY 001</div>
-              <div className="art-index mono">MAS—001 / ENGINEERING</div>
-            </div>
+        <motion.div
+          className="hero-art cad-overview-stage"
+          initial={reducedMotion ? { opacity: 1 } : { opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.2 }}
+          transition={{ duration: reducedMotion ? 0 : 0.55, delay: reducedMotion ? 0 : 0.08 }}
+        >
+          <div className="hero-art-top">
+            <div className="art-label mono">CAD + ERP AUTOMATION / STUDY 002</div>
+            <div className="art-index mono">MAS—CAD / ENGINEERING</div>
+          </div>
 
-            <div className="hero-art-stage">
-              <IsometricStudySvg reducedMotion={reducedMotion} />
-            </div>
+          <div className="hero-art-stage">
+            <IsometricStudySvg reducedMotion={reducedMotion} />
+          </div>
 
-            <div className="hero-art-bottom mono">
-              <span>AUTO EXPORTS · AUTO BOM · ERP CODE CHECK</span>
-              <span>01 / 04</span>
-            </div>
-          </motion.div>
-        </div>
-      </section>
-
-      <div className="ticker" aria-label="Core capabilities ticker">
-        <div className="ticker-track">
-          {repeatedTicker.map((item, idx) => (
-            <span
-              key={`${item}-${idx}`}
-              style={{ display: 'inline-flex', alignItems: 'center', gap: 36 }}
-            >
-              <span>{item}</span>
-              <b aria-hidden="true">✳</b>
-            </span>
-          ))}
-        </div>
+          <div className="hero-art-bottom mono">
+            <span>AUTO EXPORTS · AUTO BOM · ERP CODE CHECK</span>
+            <span>SOLIDWORKS · SOLID EDGE</span>
+          </div>
+        </motion.div>
       </div>
-    </>
+    </section>
   );
 }

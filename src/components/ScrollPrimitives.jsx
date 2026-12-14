@@ -3,20 +3,22 @@ import { motion, useScroll, useSpring } from 'framer-motion';
 import { usePrefersReducedMotion } from '../hooks/usePrefersReducedMotion';
 
 const RULER_SECTIONS = [
-  { id: 'home', code: '00', label: 'HERO' },
-  { id: 'about', code: '01', label: 'ABOUT' },
-  { id: 'services', code: '02', label: 'SERVICES' },
-  { id: 'cad', code: '03', label: 'CAD' },
-  { id: 'digital', code: '04', label: 'ERP' },
-  { id: 'samples', code: '04+', label: 'DEMO' },
-  { id: 'industries', code: '05', label: 'IND' },
-  { id: 'method', code: '06', label: 'METHOD' },
-  { id: 'faq', code: '07', label: 'FAQ' },
-  { id: 'contact', code: '08', label: 'CONTACT' },
+  { id: 'erp-solutions', code: '01', label: 'CUSTOM ERP' },
+  { id: 'erp-customization', code: '02', label: 'ERP EXTEND' },
+  { id: 'home', code: '03', label: 'OVERVIEW' },
+  { id: 'about', code: '04', label: 'ABOUT' },
+  { id: 'services', code: '05', label: 'SERVICES' },
+  { id: 'cad', code: '06', label: 'CAD' },
+  { id: 'digital', code: '07', label: 'ERP APPS' },
+  { id: 'samples', code: '08', label: 'DEMO' },
+  { id: 'industries', code: '09', label: 'IND' },
+  { id: 'method', code: '10', label: 'METHOD' },
+  { id: 'faq', code: '11', label: 'FAQ' },
+  { id: 'contact', code: '12', label: 'CONTACT' },
 ];
 
 export function ScrollRulerRail() {
-  const [activeId, setActiveId] = useState('home');
+  const [activeId, setActiveId] = useState('erp-solutions');
   const [percent, setPercent] = useState(0);
   const reducedMotion = usePrefersReducedMotion();
   const { scrollYProgress } = useScroll();

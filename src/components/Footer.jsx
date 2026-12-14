@@ -4,8 +4,8 @@ import { BrandLogo } from './Navbar';
 const CURRENT_YEAR = new Date().getFullYear();
 
 const PRIMARY_LINKS = [
-  { href: '#about', label: 'About' },
-  { href: '#services', label: 'Services' },
+  { href: '#erp-solutions', label: 'Custom ERP' },
+  { href: '#erp-customization', label: 'ERP Customization' },
   { href: '#cad', label: 'CAD Automation' },
   { href: '#digital', label: 'ERP & Web Apps' },
 ];
@@ -89,7 +89,7 @@ export default function Footer() {
             © {CURRENT_YEAR} MECHAUTOSYNC · CAD AUTOMATION &amp; ERP SOLUTIONS
           </div>
 
-          <a className="foot-top-btn mono" href="#home" aria-label="Back to top">
+          <a className="foot-top-btn mono" href="#top" aria-label="Back to top">
             <span>BACK TO TOP</span>
             <ArrowUp size={13} aria-hidden="true" />
           </a>

@@ -18,8 +18,9 @@ export const contactConfig = {
   // Optional human-readable phone display string when verified
   phoneDisplay: '+91 9328211922',
 
-  // Optional backend/webhook endpoint if an API server is later connected
-  enquiryApiEndpoint: '',
+  // Direct form submission endpoint (FormSubmit AJAX forwards submissions directly to enquiryEmail;
+  // replace with Web3Forms, Formspree, or a custom backend URL anytime)
+  enquiryApiEndpoint: 'https://formsubmit.co/ajax/info@mechautosync.in',
 };
 
 export function isEmailConfigured() {

@@ -1,4 +1,5 @@
 export const NAV_LINKS = [
+  { id: 'erp-solutions', label: 'CUSTOM ERP' },
   { id: 'about', label: 'ABOUT' },
   { id: 'services', label: 'SERVICES' },
   { id: 'cad', label: 'CAD AUTOMATION' },
@@ -355,7 +356,11 @@ export const APPROACH_STEPS = [
 export const FAQS = [
   {
     q: 'What does MECHAUTOSYNC provide?',
-    a: 'MECHAUTOSYNC provides CAD workflow automation (SOLIDWORKS, Siemens Solid Edge, AutoCAD), ERP data & business automation (including fast ERP BOM vs. 3D CAD part-code comparison), customized browser-based web applications built to customer requirements, and practical mechanical design & reverse-engineering support.',
+    a: 'MECHAUTOSYNC delivers Custom ERP Development built around your operations, Existing ERP Customization & Automation (new modules, SQL/API/CAD integration, and automated workflows), CAD workflow automation (SOLIDWORKS, Siemens Solid Edge, AutoCAD), ERP BOM vs. 3D CAD part-code comparison, and custom browser-based enterprise web applications.',
+  },
+  {
+    q: 'Can you customize or extend our existing ERP without replacing it?',
+    a: 'Yes. If you already use ERP software that lacks production tracking, custom dashboards, approval flows, or CAD/Excel integration, we build tailored extension modules, automated reports, email alerts, and safe read-only SQL/API connectors around your existing system.',
   },
   {
     q: 'Which CAD software and tasks can you automate?',
@@ -383,7 +388,194 @@ export const FAQS = [
   },
 ];
 
+export const CUSTOM_ERP_MODULES = [
+  {
+    code: '01',
+    icon: 'factory',
+    title: 'Production Management',
+    items: [
+      'Production planning and scheduling',
+      'Work order management',
+      'Job tracking',
+      'Machine utilization',
+      'Production status monitoring',
+      'Rejection and scrap tracking',
+    ],
+  },
+  {
+    code: '02',
+    icon: 'boxes',
+    title: 'Inventory Management',
+    items: [
+      'Raw material management',
+      'Stock in / stock out',
+      'Minimum stock alerts',
+      'Material tracking',
+      'Warehouse management',
+      'Material consumption reports',
+    ],
+  },
+  {
+    code: '03',
+    icon: 'shopping',
+    title: 'Purchase Management',
+    items: [
+      'Purchase requisitions',
+      'Purchase order generation',
+      'Supplier management',
+      'Purchase tracking',
+      'Pending purchase reports',
+    ],
+  },
+  {
+    code: '04',
+    icon: 'users',
+    title: 'Sales & Customer Management',
+    items: [
+      'Customer database',
+      'Sales order management',
+      'Quotation generation',
+      'Order tracking',
+      'Delivery management',
+      'Customer history',
+    ],
+  },
+  {
+    code: '05',
+    icon: 'wrench',
+    title: 'Job Work & Vendor Management',
+    items: [
+      'Job work orders',
+      'Vendor allocation',
+      'Material issue and receipt',
+      'Job status tracking',
+      'Vendor performance reports',
+    ],
+  },
+  {
+    code: '06',
+    icon: 'receipt',
+    title: 'Accounts & Business Reports',
+    items: [
+      'Invoice management',
+      'Payment tracking',
+      'Customer outstanding reports',
+      'Job-wise costing',
+      'Profit and loss reports',
+    ],
+  },
+  {
+    code: '07',
+    icon: 'chart',
+    title: 'Management Dashboard',
+    items: [
+      'Business performance',
+      'Pending orders',
+      'Production overview',
+      'Inventory status',
+      'Purchase status',
+      'Management reports',
+    ],
+  },
+];
+
+export const ERP_CUSTOMIZATION_CAPABILITIES = [
+  {
+    code: '01',
+    icon: 'puzzle',
+    title: 'Custom ERP Modules',
+    items: [
+      'Develop additional modules according to requirements.',
+      'Add new features to existing ERP.',
+      'Customize business workflows.',
+      'Add approval systems.',
+      'Create customer-specific functionalities.',
+    ],
+  },
+  {
+    code: '02',
+    icon: 'barChart',
+    title: 'ERP Dashboard & Reporting',
+    items: [
+      'Custom management dashboards.',
+      'Production reports.',
+      'Inventory reports.',
+      'Purchase pending reports.',
+      'Order delivery reports.',
+      'Customized Excel and PDF reports.',
+    ],
+  },
+  {
+    code: '03',
+    icon: 'database',
+    title: 'ERP Data Integration',
+    items: [
+      'SQL database integration.',
+      'API integration.',
+      'Excel integration.',
+      'CAD software integration.',
+      'External application integration.',
+      'Automated data synchronization.',
+    ],
+  },
+  {
+    code: '04',
+    icon: 'workflow',
+    title: 'ERP Workflow Automation',
+    items: [
+      'Automatic report generation.',
+      'Automatic email notifications.',
+      'Approval workflow automation.',
+      'Data extraction and processing.',
+      'Repetitive task automation.',
+      'Automated alerts and reminders.',
+    ],
+  },
+  {
+    code: '05',
+    icon: 'gauge',
+    title: 'ERP Performance & Data Analysis',
+    items: [
+      'Bulk data extraction.',
+      'Material shortage analysis.',
+      'Slow-moving inventory analysis.',
+      'Pending purchase analysis.',
+      'Customer order tracking.',
+      'Customized business intelligence reports.',
+    ],
+  },
+];
+
+export const ERP_PROCESS_STEPS = [
+  {
+    code: '01',
+    title: 'Understand Existing Business Workflow',
+    description:
+      'Review your shop-floor, purchase, inventory, accounts, and approval steps to map how your team actually operates.',
+  },
+  {
+    code: '02',
+    title: 'Identify Missing Features & Requirements',
+    description:
+      'Pinpoint bottlenecks, manual Excel workarounds, reporting gaps, and exact custom ERP modules needed.',
+  },
+  {
+    code: '03',
+    title: 'Develop, Customize & Integrate',
+    description:
+      'Build tailored ERP modules, dashboards, SQL/API connectors, and automated workflows around your rules.',
+  },
+  {
+    code: '04',
+    title: 'Testing, Implementation & Support',
+    description:
+      'Validate against live operational data, onboard your staff smoothly, and provide ongoing enhancement support.',
+  },
+];
+
 export const ENQUIRY_SERVICE_OPTIONS = [
+  'Custom ERP Development',
+  'Existing ERP Customization & Automation',
   'CAD automation (PDF / STEP / DXF / BOM)',
   'BOM generation & BOM comparison',
   'ERP BOM vs 3D CAD code comparison',

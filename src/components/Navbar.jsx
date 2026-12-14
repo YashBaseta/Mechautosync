@@ -8,7 +8,7 @@ export function BrandLogo({ light = false }) {
   return (
     <a
       className="brand"
-      href="#home"
+      href="#top"
       style={light ? { color: '#f5f4eb' } : undefined}
       aria-label="MECHAUTOSYNC home"
     >
@@ -22,7 +22,7 @@ export function BrandLogo({ light = false }) {
 
 export default function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
-  const [activeSection, setActiveSection] = useState('home');
+  const [activeSection, setActiveSection] = useState('erp-solutions');
   const reducedMotion = usePrefersReducedMotion();
 
   const { scrollYProgress } = useScroll();
@@ -68,7 +68,7 @@ export default function Navbar() {
     <>
       <div className="topbar">
         <div className="wrap">
-          <span>CAD automation, ERP &amp; custom web apps · Ahmedabad &amp; Remote Worldwide</span>
+          <span>Custom ERP, CAD automation &amp; web apps · Ahmedabad &amp; Remote Worldwide</span>
           <span>NDA-protected engineering &amp; automation support</span>
         </div>
       </div>

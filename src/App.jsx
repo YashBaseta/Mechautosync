@@ -2,6 +2,7 @@ import { useState } from 'react';
 import Navbar from './components/Navbar';
 import { ScrollRulerRail } from './components/ScrollPrimitives';
 import HeroSection from './components/HeroSection';
+import ErpSolutionsSection from './components/ErpSolutionsSection';
 import IntroSection from './components/IntroSection';
 import ServicesSection from './components/ServicesSection';
 import CadAutomationSection from './components/CadAutomationSection';
@@ -17,7 +18,7 @@ export default function App() {
   const [selectedService, setSelectedService] = useState('');
 
   return (
-    <div className="app-shell">
+    <div className="app-shell" id="top">
       <a className="sr-only" href="#main-content">
         Skip to main content
       </a>
@@ -26,6 +27,7 @@ export default function App() {
       <ScrollRulerRail />
 
       <main id="main-content">
+        <ErpSolutionsSection onSelectService={setSelectedService} />
         <HeroSection />
         <IntroSection />
         <ServicesSection onSelectService={setSelectedService} />

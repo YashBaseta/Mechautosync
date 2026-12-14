@@ -116,6 +116,7 @@ export default function SamplePreviewSection() {
 
             <div className="demo-window-foot mono">
               <span>{activeTab.footnote}</span>
+              <span className="demo-swipe-hint">SWIPE TABLE TO VIEW ALL COLUMNS →</span>
               <span>SAMPLE DATA ONLY · NDA PROTECTED FOR CLIENT FILES</span>
             </div>
           </motion.div>
