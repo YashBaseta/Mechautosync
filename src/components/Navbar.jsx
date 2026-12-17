@@ -12,10 +12,19 @@ export function BrandLogo({ light = false }) {
       style={light ? { color: '#f5f4eb' } : undefined}
       aria-label="MECHAUTOSYNC home"
     >
-      MECHAUTOSYNC<span>®</span>
-      <small style={light ? { color: '#aeb4a3' } : undefined}>
-        CAD AUTOMATION &amp; ERP SOLUTIONS
-      </small>
+      <img
+        src="/logo.png"
+        alt="MECHAUTOSYNC logo"
+        className="brand-logo-img"
+        width={40}
+        height={40}
+      />
+      <span className="brand-text">
+        MECHAUTOSYNC<span className="brand-reg">®</span>
+        <small style={light ? { color: '#aeb4a3' } : undefined}>
+          CAD AUTOMATION &amp; ERP SOLUTIONS
+        </small>
+      </span>
     </a>
   );
 }

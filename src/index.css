@@ -239,13 +239,35 @@ select {
 }
 
 .brand {
-  font: 700 25px/1 var(--font-display);
-  letter-spacing: -1.5px;
-  display: inline-block;
+  font: 700 24px/1 var(--font-display);
+  letter-spacing: -1.3px;
+  display: inline-flex;
+  align-items: center;
+  gap: 11px;
   flex-shrink: 0;
 }
 
-.brand span {
+.brand-logo-img {
+  width: 40px;
+  height: 40px;
+  object-fit: contain;
+  background: #ffffff;
+  padding: 3px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  flex-shrink: 0;
+}
+
+.site-footer .brand-logo-img {
+  border-color: var(--line-dark);
+}
+
+.brand-text {
+  display: block;
+  color: inherit;
+}
+
+.brand .brand-reg {
   color: var(--acid-ink);
 }
 
@@ -2805,7 +2827,13 @@ select {
   }
 
   .brand {
-    font-size: 22px;
+    font-size: 20px;
+    gap: 9px;
+  }
+
+  .brand-logo-img {
+    width: 34px;
+    height: 34px;
   }
 
   .hero h1 {
